@@ -1,0 +1,156 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d5" for="edge" attr.name="source_topic_id" attr.type="string" />
+  <key id="d4" for="edge" attr.name="weight" attr.type="double" />
+  <key id="d3" for="edge" attr.name="relation" attr.type="string" />
+  <key id="d2" for="node" attr.name="properties" attr.type="string" />
+  <key id="d1" for="node" attr.name="node_type" attr.type="string" />
+  <key id="d0" for="node" attr.name="label" attr.type="string" />
+  <graph edgedefault="directed">
+    <node id="用户">
+      <data key="d0">用户</data>
+      <data key="d1">Person</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="课题组">
+      <data key="d0">课题组</data>
+      <data key="d1">Entity</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="化合物 z">
+      <data key="d0">化合物 Z</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="compound z">
+      <data key="d0">Compound Z</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="迅速降解失效">
+      <data key="d0">迅速降解失效</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="ph &lt; 6.0">
+      <data key="d0">pH &lt; 6.0</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="溶酶体">
+      <data key="d0">溶酶体</data>
+      <data key="d1">Entity</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="ph在4.5-5.0左右">
+      <data key="d0">pH在4.5-5.0左右</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="神经细胞">
+      <data key="d0">神经细胞</data>
+      <data key="d1">Entity</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="作用机制">
+      <data key="d0">作用机制</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="进入细胞的路径">
+      <data key="d0">进入细胞的路径</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="酸性缓冲液（ph 5.5）">
+      <data key="d0">酸性缓冲液（pH 5.5）</data>
+      <data key="d1">Object</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="配制试剂">
+      <data key="d0">配制试剂</data>
+      <data key="d1">Event</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="寻找能稳定compound z的、生理相容的缓冲体系">
+      <data key="d0">寻找能稳定Compound Z的、生理相容的缓冲体系</data>
+      <data key="d1">Event</data>
+      <data key="d2">{}</data>
+    </node>
+    <edge source="用户" target="课题组">
+      <data key="d3">WORKS_AT</data>
+      <data key="d4">1.0</data>
+      <data key="d5">dd479866febe</data>
+    </edge>
+    <edge source="用户" target="compound z">
+      <data key="d3">MENTIONS</data>
+      <data key="d4">1.0</data>
+      <data key="d5">19be1520a974</data>
+    </edge>
+    <edge source="用户" target="酸性缓冲液（ph 5.5）">
+      <data key="d3">USES</data>
+      <data key="d4">1.0</data>
+      <data key="d5">4440572c348d</data>
+    </edge>
+    <edge source="用户" target="配制试剂">
+      <data key="d3">HAS_GOAL</data>
+      <data key="d4">1.0</data>
+      <data key="d5">4440572c348d</data>
+    </edge>
+    <edge source="用户" target="寻找能稳定compound z的、生理相容的缓冲体系">
+      <data key="d3">NEEDS</data>
+      <data key="d4">1.0</data>
+      <data key="d5">4440572c348d</data>
+    </edge>
+    <edge source="课题组" target="化合物 z">
+      <data key="d3">RESEARCHES</data>
+      <data key="d4">1.0</data>
+      <data key="d5">dd479866febe</data>
+    </edge>
+    <edge source="化合物 z" target="compound z">
+      <data key="d3">IS_A</data>
+      <data key="d4">1.0</data>
+      <data key="d5">dd479866febe</data>
+    </edge>
+    <edge source="compound z" target="迅速降解失效">
+      <data key="d3">HAS_PROPERTY</data>
+      <data key="d4">1.0</data>
+      <data key="d5">19be1520a974</data>
+    </edge>
+    <edge source="compound z" target="ph &lt; 6.0">
+      <data key="d3">REQUIRES</data>
+      <data key="d4">1.0</data>
+      <data key="d5">19be1520a974</data>
+    </edge>
+    <edge source="compound z" target="神经细胞">
+      <data key="d3">AFFECTS</data>
+      <data key="d4">1.0</data>
+      <data key="d5">19be1520a974</data>
+    </edge>
+    <edge source="compound z" target="作用机制">
+      <data key="d3">NEEDS_VALIDATION</data>
+      <data key="d4">1.0</data>
+      <data key="d5">19be1520a974</data>
+    </edge>
+    <edge source="compound z" target="进入细胞的路径">
+      <data key="d3">NEEDS_VALIDATION</data>
+      <data key="d4">1.0</data>
+      <data key="d5">19be1520a974</data>
+    </edge>
+    <edge source="compound z" target="酸性缓冲液（ph 5.5）">
+      <data key="d3">DEGRADES_IN</data>
+      <data key="d4">1.0</data>
+      <data key="d5">4440572c348d</data>
+    </edge>
+    <edge source="溶酶体" target="ph在4.5-5.0左右">
+      <data key="d3">HAS_PROPERTY</data>
+      <data key="d4">1.0</data>
+      <data key="d5">19be1520a974</data>
+    </edge>
+    <edge source="酸性缓冲液（ph 5.5）" target="ph &lt; 6.0">
+      <data key="d3">HAS_PROPERTY</data>
+      <data key="d4">1.0</data>
+      <data key="d5">4440572c348d</data>
+    </edge>
+  </graph>
+</graphml>

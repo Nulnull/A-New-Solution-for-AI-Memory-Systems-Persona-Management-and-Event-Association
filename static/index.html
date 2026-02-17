@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Chat · Local Memory System</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <!-- Graph visualization: pure Canvas (no external dependencies) -->
+</head>
+<body>
+
+<div class="app-layout">
+
+  <div class="panel" id="leftPanel">
+    <div class="panel-header">
+      <span class="icon">⚙</span> Configuration 
+    </div>
+    <div class="panel-body">
+
+      <div class="config-section">
+        <h3>Model API Configs Api 設置</h3>
+        <div id="modelCards"></div>
+      </div>
+
+      <div class="config-section">
+        <h3>Hyper-parameters 超參數</h3>
+
+        <div class="slider-group">
+          <label>
+            <div class="label-text-wrapper">Input Wait Time<span class="label-sub"> 輸入等待時間</span></div>
+            <span><span id="sliderWaitTimeVal">30</span>s</span>
+          </label>
+          <input type="range" id="sliderWaitTime" min="5" max="120" value="30"
+            oninput="document.getElementById('sliderWaitTimeVal').textContent=this.value"
+            onchange="updateHyper('input_wait_time', this.value)">
+        </div>
+
+        <div class="slider-group">
+          <label>
+            <div class="label-text-wrapper">Max STM Queue<span class="label-sub"> 短期記憶隊列上限</span></div>
+            <span id="sliderSTMSizeVal">50</span>
+          </label>
+          <input type="range" id="sliderSTMSize" min="5" max="200" value="50"
+            oninput="document.getElementById('sliderSTMSizeVal').textContent=this.value"
+            onchange="updateHyper('max_stm_size', this.value)">
+        </div>
+
+        <div class="slider-group">
+          <label>
+            <div class="label-text-wrapper">Topic Relevancy<span class="label-sub"> 主題相關性閾值</span></div>
+            <span><span id="sliderRelevancyVal">50</span>%</span>
+          </label>
+          <input type="range" id="sliderRelevancy" min="0" max="100" value="50"
+            oninput="document.getElementById('sliderRelevancyVal').textContent=this.value"
+            onchange="updateHyper('topic_relevancy_threshold', this.value)">
+        </div>
+
+        <div class="slider-group">
+          <label>
+            <div class="label-text-wrapper">LTM Importance<span class="label-sub"> 長期記憶晉升閾值</span></div>
+            <span id="sliderLTMThreshVal">70</span>
+          </label>
+          <input type="range" id="sliderLTMThresh" min="10" max="100" value="70"
+            oninput="document.getElementById('sliderLTMThreshVal').textContent=this.value"
+            onchange="updateHyper('ltm_importance_threshold', this.value)">
+        </div>
+
+        <div class="slider-group">
+          <label>
+            <div class="label-text-wrapper">Topic Ctx Window<span class="label-sub"> 主題判定上下文窗口</span></div>
+            <span id="sliderCtxWindowVal">4</span>
+          </label>
+          <input type="range" id="sliderCtxWindow" min="1" max="20" value="4"
+            oninput="document.getElementById('sliderCtxWindowVal').textContent=this.value"
+            onchange="updateHyper('topic_context_window', this.value)">
+        </div>
+
+        <div class="slider-group">
+          <label>
+            <div class="label-text-wrapper">Conv. Context<span class="label-sub"> 多輪對話歷史長度</span></div>
+            <span id="sliderConvCtxVal">20</span>
+          </label>
+          <input type="range" id="sliderConvCtx" min="4" max="50" value="20"
+            oninput="document.getElementById('sliderConvCtxVal').textContent=this.value"
+            onchange="updateHyper('conversation_context_max', this.value)">
+        </div>
+      </div>
+
+      <div class="config-section">
+        <h3>MTM (Mid-Term Memory 中期記憶系統)</h3>
+
+        <div class="slider-group">
+          <label>
+            <div class="label-text-wrapper">Max MTM Entries<span class="label-sub"> 中期記憶條目上限</span></div>
+            <span id="sliderMTMMaxVal">50</span>
+          </label>
+          <input type="range" id="sliderMTMMax" min="5" max="200" value="50"
+            oninput="document.getElementById('sliderMTMMaxVal').textContent=this.value"
+            onchange="updateHyper('mtm_max_entries', this.value)">
+        </div>
+
+        <div class="slider-group">
+          <label>
+            <div class="label-text-wrapper">Merge Threshold<span class="label-sub"> 合併閾值</span></div>
+            <span><span id="sliderMTMMergeVal">25</span>%</span>
+          </label>
+          <input type="range" id="sliderMTMMerge" min="0" max="100" value="25"
+            oninput="document.getElementById('sliderMTMMergeVal').textContent=this.value"
+            onchange="updateHyper('mtm_merge_threshold', this.value)">
+        </div>
+
+        <div class="slider-group">
+          <label>
+            <div class="label-text-wrapper">Initial Heat<span class="label-sub"> 初始熱度</span></div>
+            <span id="sliderMTMInitHeatVal">50</span>
+          </label>
+          <input type="range" id="sliderMTMInitHeat" min="10" max="100" value="50"
+            oninput="document.getElementById('sliderMTMInitHeatVal').textContent=this.value"
+            onchange="updateHyper('mtm_initial_heat', this.value)">
+        </div>
+
+        <div class="slider-group">
+          <label>
+            <div class="label-text-wrapper">Heat on Hit<span class="label-sub"> 命中熱度增量</span></div>
+            <span id="sliderMTMHeatHitVal">20</span>
+          </label>
+          <input type="range" id="sliderMTMHeatHit" min="1" max="50" value="20"
+            oninput="document.getElementById('sliderMTMHeatHitVal').textContent=this.value"
+            onchange="updateHyper('mtm_heat_on_hit', this.value)">
+        </div>
+
+        <div class="slider-group">
+          <label>
+            <div class="label-text-wrapper">Decay per Topic<span class="label-sub"> 每輪熱度衰減</span></div>
+            <span id="sliderMTMDecayVal">5</span>
+          </label>
+          <input type="range" id="sliderMTMDecay" min="1" max="30" value="5"
+            oninput="document.getElementById('sliderMTMDecayVal').textContent=this.value"
+            onchange="updateHyper('mtm_decay_amount', this.value)">
+        </div>
+
+        <div class="slider-group">
+          <label>
+            <div class="label-text-wrapper">Promote Heat<span class="label-sub"> 晉升熱度閾值</span></div>
+            <span id="sliderMTMPromHeatVal">80</span>
+          </label>
+          <input type="range" id="sliderMTMPromHeat" min="50" max="100" value="80"
+            oninput="document.getElementById('sliderMTMPromHeatVal').textContent=this.value"
+            onchange="updateHyper('mtm_promote_heat', this.value)">
+        </div>
+
+        <div class="slider-group">
+          <label>
+            <div class="label-text-wrapper">Promote Access<span class="label-sub"> 晉升訪問次數</span></div>
+            <span id="sliderMTMPromAccessVal">5</span>
+          </label>
+          <input type="range" id="sliderMTMPromAccess" min="1" max="20" value="5"
+            oninput="document.getElementById('sliderMTMPromAccessVal').textContent=this.value"
+            onchange="updateHyper('mtm_promote_access', this.value)">
+        </div>
+
+        <div class="slider-group">
+          <label>
+            <div class="label-text-wrapper">Summary Length<span class="label-sub"> 摘要最大長度</span></div>
+            <span id="sliderMTMSumLenVal">200</span>
+          </label>
+          <input type="range" id="sliderMTMSumLen" min="50" max="500" step="10" value="200"
+            oninput="document.getElementById('sliderMTMSumLenVal').textContent=this.value"
+            onchange="updateHyper('mtm_summary_max_length', this.value)">
+        </div>
+      </div>
+
+      <div class="config-section">
+        <h3>Persona System 人設系統</h3>
+
+        <div class="slider-group">
+          <label>
+            <div class="label-text-wrapper">Inject Frequency<span class="label-sub"> 注入頻率</span></div>
+            <span><span id="sliderPersonaFreqVal">15</span> topics</span>
+          </label>
+          <input type="range" id="sliderPersonaFreq" min="1" max="50" value="15"
+            oninput="document.getElementById('sliderPersonaFreqVal').textContent=this.value"
+            onchange="updateHyper('topic_persona_inject_freq', this.value)">
+        </div>
+      </div>
+
+      <div class="config-section">
+        <h3>Group Chat 群聊設置</h3>
+
+        <div class="slider-group">
+          <label>
+            <div class="label-text-wrapper">Max Debate Rounds<span class="label-sub"> 最大辯論輪數</span></div>
+            <span id="sliderDebateRoundsVal">6</span>
+          </label>
+          <input type="range" id="sliderDebateRounds" min="1" max="20" value="6"
+            oninput="document.getElementById('sliderDebateRoundsVal').textContent=this.value"
+            onchange="updateHyper('group_debate_max_rounds', this.value)">
+        </div>
+      </div>
+
+      <div class="config-section">
+        <h3>💤 Dreaming 記憶做夢整理</h3>
+
+        <div class="slider-group">
+          <label>
+            <div class="label-text-wrapper">Enabled<span class="label-sub"> 啟用做夢</span></div>
+            <span id="dreamingEnabledVal">ON</span>
+          </label>
+          <input type="checkbox" id="dreamingEnabled" checked
+            onchange="let v=this.checked; document.getElementById('dreamingEnabledVal').textContent=v?'ON':'OFF'; updateHyper('dreaming_enabled', v)">
+        </div>
+
+        <div class="slider-group">
+          <label>
+            <div class="label-text-wrapper">Idle Threshold<span class="label-sub"> 空閒觸發閾值</span></div>
+            <span><span id="sliderDreamIdleVal">60</span>s</span>
+          </label>
+          <input type="range" id="sliderDreamIdle" min="10" max="600" step="5" value="60"
+            oninput="document.getElementById('sliderDreamIdleVal').textContent=this.value"
+            onchange="updateHyper('dreaming_idle_threshold', this.value)">
+        </div>
+
+        <div style="padding:4px 0;">
+          <button class="btn btn-ghost" style="width:100%;font-size:11px;" onclick="triggerDreaming()">⚡ Trigger Dream Now 手動觸發</button>
+          <div id="dreamingStatus" style="font-size:10px;color:#888;margin-top:4px;text-align:center;"></div>
+        </div>
+      </div>
+
+      <div class="config-section" style="border-bottom:none;text-align:center;padding-top:8px;">
+        <button class="btn btn-danger" style="width:100%" onclick="resetHyper()">⟲ RESET ALL HYPER-PARAMS 重制</button>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="session-sidebar" id="sessionSidebar">
+    <div class="session-sidebar-header">
+      <button class="btn btn-primary" style="width:100%;font-size:12px;" onclick="createNewSession()">+ New Chat</button>
+      <button class="btn btn-ghost" style="width:100%;font-size:12px;margin-top:4px;" onclick="openGroupChatCreator()">👥 New Group Chat (test)</button>
+    </div>
+    <div class="session-sidebar-label">RECENT CHATS</div>
+    <div class="session-list" id="sessionList">
+      </div>
+    <div class="session-sidebar-footer">
+      <button class="sidebar-toggle-btn" onclick="toggleSidebar()" title="Collapse sidebar">◀</button>
+    </div>
+  </div>
+
+
+
+  <div class="panel chat-panel">
+
+    <div class="chat-header">
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="font-weight:700;font-size:15px">💬 Chat</span>
+        <span id="sessionTitle" style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer;" onclick="renameCurrentSession()" title="Click to rename"></span>
+        <div class="status-badge">
+          <span class="pulse"></span>
+          <span id="statusText">Connecting...</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span id="timerLabel" style="font-size:12px;font-family:var(--font-mono);color:var(--text-muted)"></span>
+        <button class="btn btn-ghost" onclick="wsSend({action:'end_topic'})" title="Force end topic">⏎ Answer Now</button>
+      </div>
+    </div>
+
+    <div class="timer-bar"><div class="timer-bar-fill" id="timerFill"></div></div>
+
+    <div class="chat-messages" id="chatMessages">
+      <div class="empty-state">
+        <span class="icon">🎶</span>
+        Start typing below. Press Enter to send each line.<br>
+        AI will wait for you to finish before replying.
+      </div>
+    </div>
+
+    <div class="chat-input-area">
+        <div class="sidebar-collapsed-handle" id="sidebarHandle" onclick="toggleSidebar()" title="Open sessions">
+        <span class="handle-icon">☰</span>
+      </div>
+      <div class="image-preview" id="imagePreview">
+        <span class="close-image" onclick="clearImage()">✕</span>
+        <span class="image-preview-icon">🖼</span>
+        <span class="image-preview-text">已载入图片: <strong id="imageFileName"></strong> (等待发送)</span>
+        <span class="image-preview-status" id="imageStatus"></span>
+      </div>
+
+      <div class="quote-preview" id="quotePreview">
+        <span class="close-quote" onclick="clearQuote()">✕</span>
+        <strong>引用AI:</strong> <span class="quote-text"></span>
+      </div>
+      <div class="chat-input-row">
+        <button class="image-upload-btn" onclick="document.getElementById('imageFileInput').click()" title="上传图片 (< 2MB)">↥</button>
+        <textarea id="chatInput" rows="1" placeholder="Type a message... (Enter to send, Shift+Enter for newline)"></textarea>
+        <button class="send-btn" onclick="sendMessage()">→</button>
+      </div>
+      <input type="file" id="imageFileInput" accept="image/*" style="display:none" onchange="handleImageSelect(this)">
+      <div class="input-hint">Enter = send line · AI waits for you to finish · ✄ paste image or click ↥</div>
+    </div>
+
+  </div>
+
+  <div class="panel" id="rightPanel">
+    <div class="panel-header">
+      <span class="icon">🧠</span> Memory & Style
+      <div class="agent-tab-switcher" id="agentTabSwitcher" style="display:none;">
+        <button class="agent-tab active" data-agent="main" onclick="switchAgentTab('main')">🤖 Main</button>
+        <button class="agent-tab" data-agent="A" onclick="switchAgentTab('A')">🐯 A</button>
+        <button class="agent-tab" data-agent="B" onclick="switchAgentTab('B')">🦊 B</button>
+      </div>
+    </div>
+
+  <div class="tabs">
+      <div class="tab active" data-tab="stm">STM</div>
+      <div class="tab" data-tab="mtm">MTM</div>
+      <div class="tab" data-tab="ltm">LTM</div>
+      <div class="tab" data-tab="graph">Graph</div>
+      <div class="tab" data-tab="persona">Persona</div>
+      <div class="tab" data-tab="slm">Style</div>
+    </div>
+
+    <div class="tab-content active" id="tab-stm">
+      <div class="memory-list" id="stmList"></div>
+      <div class="add-memory-bar">
+        <textarea id="addSTMInput" placeholder="Manually add a short-term memory..."></textarea>
+        <button class="btn btn-primary" style="width:100%" onclick="addMemoryFromPanel('stm')">+ Add STM Entry</button>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-mtm">
+      <div class="memory-list" id="mtmList"></div>
+    </div>
+
+    <div class="tab-content" id="tab-ltm">
+      <div class="memory-list" id="ltmList"></div>
+      <div class="add-memory-bar">
+        <textarea id="addLTMInput" placeholder="Manually add a long-term memory..."></textarea>
+        <button class="btn btn-primary" style="width:100%" onclick="addMemoryFromPanel('ltm')">+ Add LTM Entry</button>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-graph">
+      <div class="graph-panel">
+        <div class="graph-toolbar">
+          <div class="graph-search-row">
+            <input type="text" id="graphSearchInput" class="graph-search-input" 
+                   placeholder="Search node..." 
+                   onkeydown="if(event.key==='Enter')searchGraphNode()">
+            <button class="btn btn-ghost btn-sm" onclick="searchGraphNode()" title="Search">🔍</button>
+          </div>
+          <div class="graph-actions">
+            <button class="btn btn-ghost btn-sm" onclick="loadGraphDefault()" title="Refresh graph">↻</button>
+            <button class="btn btn-ghost btn-sm" onclick="forceGraphExtract()" title="Force extract from recent chat">⚡</button>
+            <button class="btn btn-ghost btn-sm" onclick="clearGraph()" title="Clear all graph data">🗑</button>
+          </div>
+        </div>
+        <div class="graph-stats" id="graphStats">Nodes: 0 · Edges: 0</div>
+        <div class="graph-search-results" id="graphSearchResults"></div>
+        <div class="graph-container" id="graphContainer">
+          <div class="graph-empty-state" id="graphEmptyState">
+            <span style="font-size:28px">🕸️</span>
+            <span>Knowledge Graph</span>
+            <span style="font-size:10px;opacity:0.6">Triplets will appear here as you chat</span>
+          </div>
+        </div>
+        <div class="graph-legend" id="graphLegend">
+          <span class="legend-item"><span class="legend-dot" style="background:#6C5CE7"></span>Person</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#00B894"></span>Animal</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#E17055"></span>Food</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#0984E3"></span>Place</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#FDCB6E"></span>Object</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#E84393"></span>Concept</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-persona">
+      <div class="persona-panel">
+        
+        <div class="persona-info">
+          <span class="icon">🗂️</span>
+          <div style="display:flex;flex-direction:column;gap:2px;">
+            <strong style="text-transform:uppercase;letter-spacing:1px;">Character Dossier</strong>
+            <span style="opacity:0.8;">Define the AI's role. This will be injected into the system prompt.</span>
+            <span style="font-size:9px;color:var(--text-muted);">設定 AI 的身份角色，將被注入到系統提示詞中。</span>
+          </div>
+        </div>
+
+        <textarea id="personaTextarea" class="persona-textarea" 
+          placeholder="[CLASSIFIED: CHARACTER PROFILE]&#10;&#10;Name: ...&#10;Role: ...&#10;Personality: ...&#10;Speaking Style: ...&#10;&#10;例如：你是一个名叫小雪的猫娘，性格活泼可爱..."></textarea>
+        
+        <div class="persona-status" id="personaStatus">System Ready.</div>
+
+        <div class="persona-actions">
+          <button class="btn btn-primary" style="flex:1" onclick="saveAndInitPersona()">💾 Save &amp; Refresh</button>
+          <button class="btn btn-ghost" onclick="loadPersona()">↻ Reload</button>
+        </div>
+        
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-slm">
+      <div class="memory-list" id="slmList"></div>
+      <div class="add-memory-bar">
+        <textarea id="addSLMInput" placeholder="Add a style example (paste AI output you like)..."></textarea>
+        <button class="btn btn-primary" style="width:100%" onclick="addStyleFromPanel()">+ Add Style Example</button>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-persona">
+      <div class="persona-panel">
+        
+        <div class="persona-info">
+          <span class="icon">🗂️</span>
+          <div style="display:flex;flex-direction:column;gap:2px;">
+            <strong style="text-transform:uppercase;letter-spacing:1px;">Character Dossier</strong>
+            <span style="opacity:0.8;">Define the AI's role. This will be injected into the system prompt.</span>
+            <span style="font-size:9px;color:var(--text-muted);">設定 AI 的身份角色，將被注入到系統提示詞中。</span>
+          </div>
+        </div>
+
+        <textarea id="personaTextarea" class="persona-textarea" 
+          placeholder="[CLASSIFIED: CHARACTER PROFILE]&#10;&#10;Name: ...&#10;Role: ...&#10;Personality: ...&#10;Speaking Style: ...&#10;&#10;例如：你是一个名叫小雪的猫娘，性格活泼可爱..."></textarea>
+        
+        <div class="persona-status" id="personaStatus">System Ready.</div>
+
+        <div class="persona-actions">
+          <button class="btn btn-primary" style="flex:1" onclick="saveAndInitPersona()">💾 Save &amp; Refresh</button>
+          <button class="btn btn-ghost" onclick="loadPersona()">↻ Reload</button>
+        </div>
+        
+      </div>
+    </div>
+
+    <!-- ★ NEW: Knowledge Graph Tab -->
+    <div class="tab-content" id="tab-graph">
+      <div class="graph-panel">
+        <div class="graph-toolbar">
+          <div class="graph-search-row">
+            <input type="text" id="graphSearchInput" class="graph-search-input" 
+                   placeholder="Search node..." 
+                   onkeydown="if(event.key==='Enter')searchGraphNode()">
+            <button class="btn btn-ghost btn-sm" onclick="searchGraphNode()" title="Search">🔍</button>
+          </div>
+          <div class="graph-actions">
+            <button class="btn btn-ghost btn-sm" onclick="loadGraphDefault()" title="Refresh graph">↻</button>
+            <button class="btn btn-ghost btn-sm" onclick="forceGraphExtract()" title="Force extract from recent chat">⚡</button>
+            <button class="btn btn-ghost btn-sm" onclick="clearGraph()" title="Clear all graph data">🗑</button>
+          </div>
+        </div>
+        <div class="graph-stats" id="graphStats">Nodes: 0 · Edges: 0</div>
+        <div class="graph-search-results" id="graphSearchResults"></div>
+        <div class="graph-container" id="graphContainer">
+          <div class="graph-empty-state" id="graphEmptyState">
+            <span style="font-size:28px">🕸️</span>
+            <span>Knowledge Graph</span>
+            <span style="font-size:10px;opacity:0.6">Triplets will appear here as you chat</span>
+          </div>
+        </div>
+        <div class="graph-legend" id="graphLegend">
+          <span class="legend-item"><span class="legend-dot" style="background:#6C5CE7"></span>Person</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#00B894"></span>Animal</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#E17055"></span>Food</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#0984E3"></span>Place</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#FDCB6E"></span>Object</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#E84393"></span>Concept</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ★ Group Chat Creator Modal (v2: Session Picker) -->
+<div class="modal-overlay" id="groupChatModal" style="display:none;">
+  <div class="modal-box">
+    <div class="modal-header">
+      <span>👥 CREATE GROUP CHAT 創建群聊</span>
+      <button class="btn btn-ghost" onclick="closeGroupChatCreator()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field-group" style="margin-bottom:12px;">
+        <label style="font-size:9px;text-transform:uppercase;color:var(--text-muted);letter-spacing:0.5px;">GROUP NAME 群聊名稱</label>
+        <input type="text" id="groupChatTitle" value="" placeholder="Leave empty for auto-name"
+               style="width:100%;font-size:12px;padding:6px 8px;background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:3px;font-family:var(--font-mono);">
+      </div>
+
+      <label style="font-size:9px;text-transform:uppercase;color:var(--text-muted);letter-spacing:0.5px;display:block;margin-bottom:8px;">SELECT AGENTS 選擇角色 (pick 2)</label>
+
+      <div id="groupSessionPicker" class="group-session-picker">
+        <div style="color:var(--text-muted);font-size:11px;padding:16px;text-align:center;">Loading sessions...</div>
+      </div>
+
+      <div class="group-selected-agents" id="groupSelectedAgents" style="display:none;">
+        <label style="font-size:9px;text-transform:uppercase;color:var(--text-muted);letter-spacing:0.5px;display:block;margin-bottom:6px;">SELECTED 已選</label>
+        <div id="selectedAgentsList" class="selected-agents-list"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeGroupChatCreator()">Cancel</button>
+      <button class="btn btn-primary" id="btnCreateGroup" onclick="confirmCreateGroupChat()" disabled>Create Group Chat</button>
+    </div>
+  </div>
+</div>
+
+<div class="debug-toggle" onclick="toggleDebug()">
+  🔍 Debug
+  <div class="debug-indicators">
+    <div class="debug-dot" title="Reply Model"></div>
+    <div class="debug-dot" title="Output Judge"></div>
+    <div class="debug-dot" title="Memory Summarizer"></div>
+    <div class="debug-dot" title="Retrieval Gate"></div>
+    <div class="debug-dot" title="Vision Model"></div>
+  </div>
+</div>
+
+<div class="debug-panel" id="debugPanel">
+  <div class="debug-panel-header">
+    <span style="font-weight:700;font-size:12px">Inspector</span>
+    <button class="btn btn-ghost" onclick="toggleDebug()">✕</button>
+  </div>
+  <div class="debug-tabs">
+    <div class="debug-tab active" data-tab="reply_model" onclick="setDebugTab('reply_model')">Reply</div>
+    <div class="debug-tab" data-tab="output_judge_model" onclick="setDebugTab('output_judge_model')">Judge</div>
+    <div class="debug-tab" data-tab="memory_summarizer_model" onclick="setDebugTab('memory_summarizer_model')">Memory</div>
+    <div class="debug-tab" data-tab="retrieval_gate_model" onclick="setDebugTab('retrieval_gate_model')">Gate</div>
+    <div class="debug-tab" data-tab="vision_model" onclick="setDebugTab('vision_model')">Vision</div>
+    <div class="debug-tab" data-tab="prompt" onclick="setDebugTab('prompt')">Prompt</div>
+  </div>
+  <div class="debug-content" id="debugContent">(no data yet)</div>
+</div>
+
+<script src="/static/app.js"></script>
+
+<script>
+(function() {
+  const chatContainer = document.getElementById('chatMessages');
+
+  // 定义过滤器逻辑
+  const filterMessage = (node) => {
+    // 1. 基础检查：必须是元素节点且包含 .message 类
+    if (node.nodeType !== 1 || !node.classList.contains('message')) return;
+
+    const bubble = node.querySelector('.bubble');
+    if (!bubble) return;
+
+    // 获取内容特征
+    const textContent = bubble.innerText.trim();
+    // 检查整个消息节点内是否有图片 (包括 bubble 内部或下方的 sticker-container)
+    const hasImage = node.querySelector('img') !== null; 
+
+    // 判断逻辑：
+    // 条件：文字为空，或者文字包含 [img] 这种上传后缀
+    const isTextEmptyOrPlaceholder = textContent === "" || textContent.includes('[img]');
+
+    if (isTextEmptyOrPlaceholder) {
+      if (hasImage) {
+        // 【情况A】有图片，但文字无效 -> 只隐藏气泡 (保留图片/表情包)
+        node.classList.add('hide-bubble');
+        console.log('Hide text bubble (keep image).');
+      } else {
+        // 【情况B】没图片，且文字无效 -> 彻底隐藏整条消息 (避免显示空框)
+        node.classList.add('hide-all');
+        console.log('Hide empty message completely.');
+      }
+    }
+  };
+
+  // 监听聊天框的变动 (MutationObserver)
+  const observer = new MutationObserver((mutations) => {
+    mutations.forEach((mutation) => {
+      mutation.addedNodes.forEach((node) => {
+        // 稍微延迟执行，确保图片标签已经被渲染进 DOM
+        setTimeout(() => filterMessage(node), 10);
+      });
+    });
+  });
+
+  // 开始监听
+  if (chatContainer) {
+    observer.observe(chatContainer, { childList: true, subtree: true });
+  }
+})();
+</script>
+</body>
+</html>

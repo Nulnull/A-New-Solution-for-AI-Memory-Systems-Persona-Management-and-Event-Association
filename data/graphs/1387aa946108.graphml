@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d5" for="edge" attr.name="source_topic_id" attr.type="string" />
+  <key id="d4" for="edge" attr.name="weight" attr.type="double" />
+  <key id="d3" for="edge" attr.name="relation" attr.type="string" />
+  <key id="d2" for="node" attr.name="properties" attr.type="string" />
+  <key id="d1" for="node" attr.name="node_type" attr.type="string" />
+  <key id="d0" for="node" attr.name="label" attr.type="string" />
+  <graph edgedefault="directed">
+    <node id="用户">
+      <data key="d0">用户</data>
+      <data key="d1">Person</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="luna">
+      <data key="d0">Luna</data>
+      <data key="d1">Animal</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="布偶猫">
+      <data key="d0">布偶猫</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="月亮女神">
+      <data key="d0">月亮女神</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="深海鱼">
+      <data key="d0">深海鱼</data>
+      <data key="d1">Food</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="鸡肉">
+      <data key="d0">鸡肉</data>
+      <data key="d1">Food</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="omega-3">
+      <data key="d0">Omega-3</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="猫">
+      <data key="d0">猫</data>
+      <data key="d1">Animal</data>
+      <data key="d2">{}</data>
+    </node>
+    <edge source="用户" target="luna">
+      <data key="d3">HAS_PET</data>
+      <data key="d4">1.5</data>
+      <data key="d5">2c233b7bec2f</data>
+    </edge>
+    <edge source="用户" target="猫">
+      <data key="d3">HAS_EXPERIENCE_WITH</data>
+      <data key="d4">1.0</data>
+      <data key="d5">95b5cd897eec</data>
+    </edge>
+    <edge source="luna" target="布偶猫">
+      <data key="d3">IS_A</data>
+      <data key="d4">1.0</data>
+      <data key="d5">2c233b7bec2f</data>
+    </edge>
+    <edge source="luna" target="月亮女神">
+      <data key="d3">NAMED_AFTER</data>
+      <data key="d4">1.0</data>
+      <data key="d5">2c233b7bec2f</data>
+    </edge>
+    <edge source="luna" target="深海鱼">
+      <data key="d3">EATS</data>
+      <data key="d4">1.0</data>
+      <data key="d5">95b5cd897eec</data>
+    </edge>
+    <edge source="luna" target="鸡肉">
+      <data key="d3">REFUSES_TO_EAT</data>
+      <data key="d4">1.0</data>
+      <data key="d5">95b5cd897eec</data>
+    </edge>
+    <edge source="深海鱼" target="omega-3">
+      <data key="d3">IS_RICH_IN</data>
+      <data key="d4">1.0</data>
+      <data key="d5">95b5cd897eec</data>
+    </edge>
+  </graph>
+</graphml>

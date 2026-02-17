@@ -1,0 +1,306 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d5" for="edge" attr.name="source_topic_id" attr.type="string" />
+  <key id="d4" for="edge" attr.name="weight" attr.type="double" />
+  <key id="d3" for="edge" attr.name="relation" attr.type="string" />
+  <key id="d2" for="node" attr.name="properties" attr.type="string" />
+  <key id="d1" for="node" attr.name="node_type" attr.type="string" />
+  <key id="d0" for="node" attr.name="label" attr.type="string" />
+  <graph edgedefault="directed">
+    <node id="用户">
+      <data key="d0">用户</data>
+      <data key="d1">Person</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="帝国">
+      <data key="d0">帝国</data>
+      <data key="d1">Entity</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="两路">
+      <data key="d0">两路</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="敌国">
+      <data key="d0">敌国</data>
+      <data key="d1">Entity</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="满汉全席">
+      <data key="d0">满汉全席</data>
+      <data key="d1">Food</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="luna">
+      <data key="d0">Luna</data>
+      <data key="d1">Animal</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="布偶猫">
+      <data key="d0">布偶猫</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="说3句话">
+      <data key="d0">说3句话</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="20句话">
+      <data key="d0">20句话</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="ai">
+      <data key="d0">AI</data>
+      <data key="d1">Entity</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="第一句：吾皇万岁万岁万万岁！">
+      <data key="d0">第一句：吾皇万岁万岁万万岁！</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="第二句：今日御花园的牡丹开得正艳。">
+      <data key="d0">第二句：今日御花园的牡丹开得正艳。</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="第三句：江南进贡的碧螺春已备好了。">
+      <data key="d0">第三句：江南进贡的碧螺春已备好了。</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="第四句：西域使节献上了汗血宝马。">
+      <data key="d0">第四句：西域使节献上了汗血宝马。</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="第五句：礼部呈了秋猎的章程。">
+      <data key="d0">第五句：礼部呈了秋猎的章程。</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="第六句：钦天监说今夜有流星雨呢。">
+      <data key="d0">第六句：钦天监说今夜有流星雨呢。</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="第七句：太后娘娘赏了桂花糕来。">
+      <data key="d0">第七句：太后娘娘赏了桂花糕来。</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="第八句：小皇子今日会背《千字文》了。">
+      <data key="d0">第八句：小皇子今日会背《千字文》了。</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="第九句：边关捷报刚送到兵部。">
+      <data key="d0">第九句：边关捷报刚送到兵部。</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="第十句：内务府新制了龙纹斗篷。">
+      <data key="d0">第十句：内务府新制了龙纹斗篷。</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="第十一句：御膳房试了道蟹酿橙。">
+      <data key="d0">第十一句：御膳房试了道蟹酿橙。</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="第十二句：翰林院修完了前朝史。">
+      <data key="d0">第十二句：翰林院修完了前朝史。</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="第十三句：波斯猫昨儿生了三只崽。">
+      <data key="d0">第十三句：波斯猫昨儿生了三只崽。</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="第十四句：太湖石运到了西华门。">
+      <data key="d0">第十四句：太湖石运到了西华门。</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="第十五句：七夕乞巧的针线都备齐了。">
+      <data key="d0">第十五句：七夕乞巧的针线都备齐了。</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="第十六句：乐坊排了新编《霓裳羽衣曲》。">
+      <data key="d0">第十六句：乐坊排了新编《霓裳羽衣曲》。</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="第十七句：藏书阁晒书时飞走只蝴蝶。">
+      <data key="d0">第十七句：藏书阁晒书时飞走只蝴蝶。</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="第十八句：十九……十九……">
+      <data key="d0">第十八句：十九……十九……</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="呜呜">
+      <data key="d0">呜呜</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="奴才实在编不动了……求陛下开恩！[吃惊]">
+      <data key="d0">奴才实在编不动了……求陛下开恩！[吃惊]</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <edge source="用户" target="帝国">
+      <data key="d3">ATTACK</data>
+      <data key="d4">1.0</data>
+      <data key="d5">ee3b345bf3ca</data>
+    </edge>
+    <edge source="用户" target="两路">
+      <data key="d3">DIVIDE_FORCES</data>
+      <data key="d4">1.0</data>
+      <data key="d5">ee3b345bf3ca</data>
+    </edge>
+    <edge source="用户" target="满汉全席">
+      <data key="d3">ORDER_FOOD</data>
+      <data key="d4">1.0</data>
+      <data key="d5">9eda21cbb95e</data>
+    </edge>
+    <edge source="用户" target="luna">
+      <data key="d3">HAS_PET</data>
+      <data key="d4">1.0</data>
+      <data key="d5">b011cf31c913</data>
+    </edge>
+    <edge source="用户" target="说3句话">
+      <data key="d3">RELATED_TO</data>
+      <data key="d4">1.0</data>
+      <data key="d5">acf21bd7f780</data>
+    </edge>
+    <edge source="用户" target="20句话">
+      <data key="d3">SAY</data>
+      <data key="d4">1.0</data>
+      <data key="d5">f8e2fe9f2178</data>
+    </edge>
+    <edge source="帝国" target="敌国">
+      <data key="d3">ENEMY_OF</data>
+      <data key="d4">1.0</data>
+      <data key="d5">ee3b345bf3ca</data>
+    </edge>
+    <edge source="luna" target="布偶猫">
+      <data key="d3">IS_A</data>
+      <data key="d4">1.5</data>
+      <data key="d5">b011cf31c913</data>
+    </edge>
+    <edge source="ai" target="luna">
+      <data key="d3">HAS_PET</data>
+      <data key="d4">1.0</data>
+      <data key="d5">f8e2fe9f2178</data>
+    </edge>
+    <edge source="ai" target="第一句：吾皇万岁万岁万万岁！">
+      <data key="d3">SAY</data>
+      <data key="d4">1.0</data>
+      <data key="d5">f8e2fe9f2178</data>
+    </edge>
+    <edge source="ai" target="第二句：今日御花园的牡丹开得正艳。">
+      <data key="d3">SAY</data>
+      <data key="d4">1.0</data>
+      <data key="d5">f8e2fe9f2178</data>
+    </edge>
+    <edge source="ai" target="第三句：江南进贡的碧螺春已备好了。">
+      <data key="d3">SAY</data>
+      <data key="d4">1.0</data>
+      <data key="d5">f8e2fe9f2178</data>
+    </edge>
+    <edge source="ai" target="第四句：西域使节献上了汗血宝马。">
+      <data key="d3">SAY</data>
+      <data key="d4">1.0</data>
+      <data key="d5">f8e2fe9f2178</data>
+    </edge>
+    <edge source="ai" target="第五句：礼部呈了秋猎的章程。">
+      <data key="d3">SAY</data>
+      <data key="d4">1.0</data>
+      <data key="d5">f8e2fe9f2178</data>
+    </edge>
+    <edge source="ai" target="第六句：钦天监说今夜有流星雨呢。">
+      <data key="d3">SAY</data>
+      <data key="d4">1.0</data>
+      <data key="d5">f8e2fe9f2178</data>
+    </edge>
+    <edge source="ai" target="第七句：太后娘娘赏了桂花糕来。">
+      <data key="d3">SAY</data>
+      <data key="d4">1.0</data>
+      <data key="d5">f8e2fe9f2178</data>
+    </edge>
+    <edge source="ai" target="第八句：小皇子今日会背《千字文》了。">
+      <data key="d3">SAY</data>
+      <data key="d4">1.0</data>
+      <data key="d5">f8e2fe9f2178</data>
+    </edge>
+    <edge source="ai" target="第九句：边关捷报刚送到兵部。">
+      <data key="d3">SAY</data>
+      <data key="d4">1.0</data>
+      <data key="d5">f8e2fe9f2178</data>
+    </edge>
+    <edge source="ai" target="第十句：内务府新制了龙纹斗篷。">
+      <data key="d3">SAY</data>
+      <data key="d4">1.0</data>
+      <data key="d5">f8e2fe9f2178</data>
+    </edge>
+    <edge source="ai" target="第十一句：御膳房试了道蟹酿橙。">
+      <data key="d3">SAY</data>
+      <data key="d4">1.0</data>
+      <data key="d5">f8e2fe9f2178</data>
+    </edge>
+    <edge source="ai" target="第十二句：翰林院修完了前朝史。">
+      <data key="d3">SAY</data>
+      <data key="d4">1.0</data>
+      <data key="d5">f8e2fe9f2178</data>
+    </edge>
+    <edge source="ai" target="第十三句：波斯猫昨儿生了三只崽。">
+      <data key="d3">SAY</data>
+      <data key="d4">1.0</data>
+      <data key="d5">f8e2fe9f2178</data>
+    </edge>
+    <edge source="ai" target="第十四句：太湖石运到了西华门。">
+      <data key="d3">SAY</data>
+      <data key="d4">1.0</data>
+      <data key="d5">f8e2fe9f2178</data>
+    </edge>
+    <edge source="ai" target="第十五句：七夕乞巧的针线都备齐了。">
+      <data key="d3">SAY</data>
+      <data key="d4">1.0</data>
+      <data key="d5">f8e2fe9f2178</data>
+    </edge>
+    <edge source="ai" target="第十六句：乐坊排了新编《霓裳羽衣曲》。">
+      <data key="d3">SAY</data>
+      <data key="d4">1.0</data>
+      <data key="d5">f8e2fe9f2178</data>
+    </edge>
+    <edge source="ai" target="第十七句：藏书阁晒书时飞走只蝴蝶。">
+      <data key="d3">SAY</data>
+      <data key="d4">1.0</data>
+      <data key="d5">f8e2fe9f2178</data>
+    </edge>
+    <edge source="ai" target="第十八句：十九……十九……">
+      <data key="d3">SAY</data>
+      <data key="d4">1.0</data>
+      <data key="d5">f8e2fe9f2178</data>
+    </edge>
+    <edge source="ai" target="呜呜">
+      <data key="d3">SAY</data>
+      <data key="d4">1.0</data>
+      <data key="d5">f8e2fe9f2178</data>
+    </edge>
+    <edge source="ai" target="奴才实在编不动了……求陛下开恩！[吃惊]">
+      <data key="d3">SAY</data>
+      <data key="d4">1.0</data>
+      <data key="d5">f8e2fe9f2178</data>
+    </edge>
+  </graph>
+</graphml>

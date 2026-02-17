@@ -1,0 +1,361 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d5" for="edge" attr.name="source_topic_id" attr.type="string" />
+  <key id="d4" for="edge" attr.name="weight" attr.type="double" />
+  <key id="d3" for="edge" attr.name="relation" attr.type="string" />
+  <key id="d2" for="node" attr.name="properties" attr.type="string" />
+  <key id="d1" for="node" attr.name="node_type" attr.type="string" />
+  <key id="d0" for="node" attr.name="label" attr.type="string" />
+  <graph edgedefault="directed">
+    <node id="用户">
+      <data key="d0">用户</data>
+      <data key="d1">Person</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="sa sa">
+      <data key="d0">Sa Sa</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="ai">
+      <data key="d0">AI</data>
+      <data key="d1">Entity</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="喵喵助手">
+      <data key="d0">喵喵助手</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="图片">
+      <data key="d0">图片</data>
+      <data key="d1">Entity</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="构成主义风格">
+      <data key="d0">构成主义风格</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="建筑起重机">
+      <data key="d0">建筑起重机</data>
+      <data key="d1">Object</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="机械">
+      <data key="d0">机械</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="几何形状">
+      <data key="d0">几何形状</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="色彩对比">
+      <data key="d0">色彩对比</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="简化表现方式">
+      <data key="d0">简化表现方式</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="力量">
+      <data key="d0">力量</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="结构">
+      <data key="d0">结构</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="现代感">
+      <data key="d0">现代感</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="芒果和菠萝可以同时吃吗">
+      <data key="d0">芒果和菠萝可以同时吃吗</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="芒果">
+      <data key="d0">芒果</data>
+      <data key="d1">Food</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="热带水果">
+      <data key="d0">热带水果</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="菠萝">
+      <data key="d0">菠萝</data>
+      <data key="d1">Food</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="菠萝蛋白酶">
+      <data key="d0">菠萝蛋白酶</data>
+      <data key="d1">Object</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="舌头麻">
+      <data key="d0">舌头麻</data>
+      <data key="d1">Event</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="主人">
+      <data key="d0">主人</data>
+      <data key="d1">Person</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="雨天">
+      <data key="d0">雨天</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="阴天">
+      <data key="d0">阴天</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="晴天">
+      <data key="d0">晴天</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="看书">
+      <data key="d0">看书</data>
+      <data key="d1">Event</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="角落里">
+      <data key="d0">角落里</data>
+      <data key="d1">Place</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="雨天角落看书">
+      <data key="d0">雨天角落看书</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="安静又治愈">
+      <data key="d0">安静又治愈</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="氛围感">
+      <data key="d0">氛围感</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="雨声">
+      <data key="d0">雨声</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="沉浸在书里">
+      <data key="d0">沉浸在书里</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="安静">
+      <data key="d0">安静</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="治愈">
+      <data key="d0">治愈</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="有氛围感">
+      <data key="d0">有氛围感</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <edge source="用户" target="sa sa">
+      <data key="d3">STORE_IN_LONG_TERM_MEMORY</data>
+      <data key="d4">1.0</data>
+      <data key="d5">manual_extract</data>
+    </edge>
+    <edge source="用户" target="图片">
+      <data key="d3">DESCRIBES</data>
+      <data key="d4">1.0</data>
+      <data key="d5">4a352b3b929a</data>
+    </edge>
+    <edge source="用户" target="芒果和菠萝可以同时吃吗">
+      <data key="d3">ASKS_ABOUT</data>
+      <data key="d4">1.0</data>
+      <data key="d5">6a115e4d53fc</data>
+    </edge>
+    <edge source="用户" target="雨天">
+      <data key="d3">LIKES</data>
+      <data key="d4">1.0</data>
+      <data key="d5">8e2d4fd6bb9c</data>
+    </edge>
+    <edge source="用户" target="阴天">
+      <data key="d3">ASKS_ABOUT</data>
+      <data key="d4">1.0</data>
+      <data key="d5">8e2d4fd6bb9c</data>
+    </edge>
+    <edge source="用户" target="晴天">
+      <data key="d3">ASKS_ABOUT</data>
+      <data key="d4">1.0</data>
+      <data key="d5">8e2d4fd6bb9c</data>
+    </edge>
+    <edge source="用户" target="看书">
+      <data key="d3">DOES_ACTION</data>
+      <data key="d4">1.0</data>
+      <data key="d5">95c5280d5c9b</data>
+    </edge>
+    <edge source="用户" target="雨天角落看书">
+      <data key="d3">PREFER_OVER</data>
+      <data key="d4">1.0</data>
+      <data key="d5">6c3618ca53d3</data>
+    </edge>
+    <edge source="用户" target="安静又治愈">
+      <data key="d3">LIKES</data>
+      <data key="d4">1.0</data>
+      <data key="d5">6c3618ca53d3</data>
+    </edge>
+    <edge source="用户" target="氛围感">
+      <data key="d3">LIKES</data>
+      <data key="d4">1.0</data>
+      <data key="d5">6c3618ca53d3</data>
+    </edge>
+    <edge source="用户" target="雨声">
+      <data key="d3">LIKES</data>
+      <data key="d4">1.0</data>
+      <data key="d5">6c3618ca53d3</data>
+    </edge>
+    <edge source="用户" target="沉浸在书里">
+      <data key="d3">LIKES</data>
+      <data key="d4">1.0</data>
+      <data key="d5">6c3618ca53d3</data>
+    </edge>
+    <edge source="ai" target="喵喵助手">
+      <data key="d3">IS_A</data>
+      <data key="d4">1.0</data>
+      <data key="d5">manual_extract</data>
+    </edge>
+    <edge source="ai" target="sa sa">
+      <data key="d3">LIKES</data>
+      <data key="d4">1.0</data>
+      <data key="d5">manual_extract</data>
+    </edge>
+    <edge source="ai" target="主人">
+      <data key="d3">LIVES_IN</data>
+      <data key="d4">1.0</data>
+      <data key="d5">3e7a16c32831</data>
+    </edge>
+    <edge source="ai" target="雨天">
+      <data key="d3">MENTIONS</data>
+      <data key="d4">1.0</data>
+      <data key="d5">8e2d4fd6bb9c</data>
+    </edge>
+    <edge source="ai" target="阴天">
+      <data key="d3">MENTIONS</data>
+      <data key="d4">1.0</data>
+      <data key="d5">8e2d4fd6bb9c</data>
+    </edge>
+    <edge source="ai" target="晴天">
+      <data key="d3">MENTIONS</data>
+      <data key="d4">1.0</data>
+      <data key="d5">8e2d4fd6bb9c</data>
+    </edge>
+    <edge source="图片" target="构成主义风格">
+      <data key="d3">HAS_STYLE</data>
+      <data key="d4">1.0</data>
+      <data key="d5">4a352b3b929a</data>
+    </edge>
+    <edge source="图片" target="建筑起重机">
+      <data key="d3">DEPICTS</data>
+      <data key="d4">1.0</data>
+      <data key="d5">4a352b3b929a</data>
+    </edge>
+    <edge source="构成主义风格" target="几何形状">
+      <data key="d3">USES</data>
+      <data key="d4">1.0</data>
+      <data key="d5">4a352b3b929a</data>
+    </edge>
+    <edge source="构成主义风格" target="色彩对比">
+      <data key="d3">USES</data>
+      <data key="d4">1.0</data>
+      <data key="d5">4a352b3b929a</data>
+    </edge>
+    <edge source="构成主义风格" target="简化表现方式">
+      <data key="d3">USES</data>
+      <data key="d4">1.0</data>
+      <data key="d5">4a352b3b929a</data>
+    </edge>
+    <edge source="构成主义风格" target="力量">
+      <data key="d3">EXPRESSIONS</data>
+      <data key="d4">1.0</data>
+      <data key="d5">4a352b3b929a</data>
+    </edge>
+    <edge source="构成主义风格" target="结构">
+      <data key="d3">EXPRESSIONS</data>
+      <data key="d4">1.0</data>
+      <data key="d5">4a352b3b929a</data>
+    </edge>
+    <edge source="构成主义风格" target="现代感">
+      <data key="d3">EXPRESSIONS</data>
+      <data key="d4">1.0</data>
+      <data key="d5">4a352b3b929a</data>
+    </edge>
+    <edge source="建筑起重机" target="机械">
+      <data key="d3">IS_A</data>
+      <data key="d4">1.0</data>
+      <data key="d5">4a352b3b929a</data>
+    </edge>
+    <edge source="芒果" target="热带水果">
+      <data key="d3">IS_A</data>
+      <data key="d4">1.0</data>
+      <data key="d5">6a115e4d53fc</data>
+    </edge>
+    <edge source="芒果" target="菠萝">
+      <data key="d3">COMBINES_WITH</data>
+      <data key="d4">1.0</data>
+      <data key="d5">6a115e4d53fc</data>
+    </edge>
+    <edge source="菠萝" target="热带水果">
+      <data key="d3">IS_A</data>
+      <data key="d4">1.0</data>
+      <data key="d5">6a115e4d53fc</data>
+    </edge>
+    <edge source="菠萝" target="菠萝蛋白酶">
+      <data key="d3">CONTAINS</data>
+      <data key="d4">1.0</data>
+      <data key="d5">6a115e4d53fc</data>
+    </edge>
+    <edge source="菠萝蛋白酶" target="舌头麻">
+      <data key="d3">CAUSES</data>
+      <data key="d4">1.0</data>
+      <data key="d5">6a115e4d53fc</data>
+    </edge>
+    <edge source="看书" target="角落里">
+      <data key="d3">HAS_LOCATION</data>
+      <data key="d4">1.0</data>
+      <data key="d5">95c5280d5c9b</data>
+    </edge>
+    <edge source="雨天角落看书" target="安静">
+      <data key="d3">HAS_ATTRIBUTE</data>
+      <data key="d4">1.0</data>
+      <data key="d5">6c3618ca53d3</data>
+    </edge>
+    <edge source="雨天角落看书" target="治愈">
+      <data key="d3">HAS_ATTRIBUTE</data>
+      <data key="d4">1.0</data>
+      <data key="d5">6c3618ca53d3</data>
+    </edge>
+    <edge source="雨天角落看书" target="有氛围感">
+      <data key="d3">HAS_ATTRIBUTE</data>
+      <data key="d4">1.0</data>
+      <data key="d5">6c3618ca53d3</data>
+    </edge>
+  </graph>
+</graphml>

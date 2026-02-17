@@ -1,0 +1,64 @@
+{
+  "hyper": {
+    "input_wait_time": 5,
+    "max_stm_size": 55,
+    "topic_relevancy_threshold": 0.85,
+    "ltm_importance_threshold": 70,
+    "topic_context_window": 10,
+    "conversation_context_max": 20,
+    "conversation_sticker_freq": 0.15,
+    "mtm_max_entries": 50,
+    "mtm_merge_threshold": 0.25,
+    "mtm_initial_heat": 50,
+    "mtm_heat_on_hit": 20,
+    "mtm_decay_amount": 5,
+    "mtm_promote_heat": 80,
+    "mtm_promote_access": 5,
+    "mtm_summary_max_length": 200,
+    "topic_persona_inject_freq": 20,
+    "embedding_model_name": "all-MiniLM-L6-v2",
+    "mtm_vector_merge_threshold": 0.75,
+    "semantic_retrieval_top_k": 3,
+    "semantic_retrieval_threshold": 0.35,
+    "semantic_retrieval_enabled": true,
+    "group_debate_max_rounds": 6,
+    "group_debate_delay": 1.5,
+    "group_default_agent_a_name": "Agent A",
+    "group_default_agent_b_name": "Agent B",
+    "graphrag_enabled": true,
+    "graphrag_entity_min_len": 2,
+    "graphrag_max_hops": 1,
+    "graphrag_max_associations": 8,
+    "streaming_enabled": true,
+    "dreaming_enabled": true,
+    "dreaming_idle_threshold": 600
+  },
+  "models": {
+    "reply_model": {
+      "model_name": "deepseek-ai/DeepSeek-V3.2",
+      "api_endpoint": "https://api.siliconflow.cn/v1/chat/completions",
+      "api_key": "sk-iotrfgupnowtoiudsklsycnsmmunlurejccjxhtmrkvmqdas"
+    },
+    "output_judge_model": {
+      "model_name": "Qwen/Qwen3-14B",
+      "api_endpoint": "https://api.siliconflow.cn/v1/chat/completions",
+      "api_key": "sk-ujtgmcpdhogihgpbpmwnaxadxokjbphbfsurikipkjjfbuan"
+    },
+    "memory_summarizer_model": {
+      "model_name": "Qwen/Qwen3-14B",
+      "api_endpoint": "https://api.siliconflow.cn/v1/chat/completions",
+      "api_key": "sk-bibwufrrclykdjrvonqmdyrmhpscuieruydizllzcbywwuxo"
+    },
+    "retrieval_gate_model": {
+      "model_name": "Qwen/Qwen3-14B",
+      "api_endpoint": "https://api.siliconflow.cn/v1/chat/completions",
+      "api_key": "sk-fomhsvrlqakenipnnhmqgpseoftinihyqcoxdxnqmhrsmmxt"
+    },
+    "vision_model": {
+      "model_name": "Qwen/Qwen3-Omni-30B-A3B-Instruct",
+      "api_endpoint": "https://api.siliconflow.cn/v1/chat/completions",
+      "api_key": "sk-pggvhskjvqfhkzxadkwehlxishcvqluyejyttcbbbybefhvw"
+    }
+  },
+  "last_opened_session_id": "45e21b339018"
+}

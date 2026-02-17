@@ -1,0 +1,561 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d5" for="edge" attr.name="source_topic_id" attr.type="string" />
+  <key id="d4" for="edge" attr.name="weight" attr.type="double" />
+  <key id="d3" for="edge" attr.name="relation" attr.type="string" />
+  <key id="d2" for="node" attr.name="properties" attr.type="string" />
+  <key id="d1" for="node" attr.name="node_type" attr.type="string" />
+  <key id="d0" for="node" attr.name="label" attr.type="string" />
+  <graph edgedefault="directed">
+    <node id="用户">
+      <data key="d0">用户</data>
+      <data key="d1">Person</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="生日">
+      <data key="d0">生日</data>
+      <data key="d1">Event</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="加入一条规则">
+      <data key="d0">加入一条规则</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="不要使用～加在句尾">
+      <data key="d0">不要使用～加在句尾</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="原因不明">
+      <data key="d0">原因不明</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="美国纽约市的标志性景观">
+      <data key="d0">美国纽约市的标志性景观</data>
+      <data key="d1">Place</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="世界贸易中心的双子塔">
+      <data key="d0">世界贸易中心的双子塔</data>
+      <data key="d1">Object</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="自由女神像">
+      <data key="d0">自由女神像</data>
+      <data key="d1">Object</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="纽约市密集的城市天际线">
+      <data key="d0">纽约市密集的城市天际线</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="绝版建筑">
+      <data key="d0">绝版建筑</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="买菜">
+      <data key="d0">买菜</data>
+      <data key="d1">Event</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="ai">
+      <data key="d0">AI</data>
+      <data key="d1">Entity</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="美国纽约市">
+      <data key="d0">美国纽约市</data>
+      <data key="d1">Place</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="雕像">
+      <data key="d0">雕像</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="绿色铜质长袍">
+      <data key="d0">绿色铜质长袍</data>
+      <data key="d1">Object</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="火炬">
+      <data key="d0">火炬</data>
+      <data key="d1">Object</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="《独立宣言》的石板">
+      <data key="d0">《独立宣言》的石板</data>
+      <data key="d1">Object</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="纽约市">
+      <data key="d0">纽约市</data>
+      <data key="d1">Place</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="密集的城市天际线">
+      <data key="d0">密集的城市天际线</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="各种不同高度和风格的摩天大楼">
+      <data key="d0">各种不同高度和风格的摩天大楼</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="场景的天空">
+      <data key="d0">场景的天空</data>
+      <data key="d1">Object</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="纯净、深邃的蓝色">
+      <data key="d0">纯净、深邃的蓝色</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="上一千道菜！">
+      <data key="d0">上一千道菜！</data>
+      <data key="d1">Entity</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="速">
+      <data key="d0">速</data>
+      <data key="d1">Entity</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="ai模型">
+      <data key="d0">AI模型</data>
+      <data key="d1">Entity</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="万万不可啊！这御房都要炸了！">
+      <data key="d0">万万不可啊！这御房都要炸了！</data>
+      <data key="d1">Entity</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="奴才这就去（提着衣摆往外跑）">
+      <data key="d0">奴才这就去（提着衣摆往外跑）</data>
+      <data key="d1">Entity</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="知识图谱">
+      <data key="d0">知识图谱</data>
+      <data key="d1">Entity</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="帝国">
+      <data key="d0">帝国</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="满汉全席">
+      <data key="d0">满汉全席</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="敌国">
+      <data key="d0">敌国</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="用户界面">
+      <data key="d0">用户界面</data>
+      <data key="d1">Object</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="ai聊天">
+      <data key="d0">AI聊天</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="api配置">
+      <data key="d0">API配置</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="知识图谱分析">
+      <data key="d0">知识图谱分析</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="左侧配置区">
+      <data key="d0">左侧配置区</data>
+      <data key="d1">Place</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="model_core">
+      <data key="d0">MODEL_CORE</data>
+      <data key="d1">Object</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="output">
+      <data key="d0">OUTPUT</data>
+      <data key="d1">Object</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="mem_summarizer">
+      <data key="d0">MEM_SUMMARIZER</data>
+      <data key="d1">Object</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="endpoint_url">
+      <data key="d0">ENDPOINT_URL</data>
+      <data key="d1">Object</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="access_key">
+      <data key="d0">ACCESS_KEY</data>
+      <data key="d1">Object</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="save">
+      <data key="d0">SAVE</data>
+      <data key="d1">Object</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="中央聊天区">
+      <data key="d0">中央聊天区</data>
+      <data key="d1">Place</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="对话历史">
+      <data key="d0">对话历史</data>
+      <data key="d1">Event</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="右侧知识图谱区">
+      <data key="d0">右侧知识图谱区</data>
+      <data key="d1">Place</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="memory">
+      <data key="d0">MEMORY</data>
+      <data key="d1">Object</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="搜索框">
+      <data key="d0">搜索框</data>
+      <data key="d1">Object</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="不使用～加在句尾">
+      <data key="d0">不使用～加在句尾</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="纯净、深邃的蓝色天空">
+      <data key="d0">纯净、深邃的蓝色天空</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="项目">
+      <data key="d0">项目</data>
+      <data key="d1">Entity</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="测试核心">
+      <data key="d0">测试核心</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="测试后有用的信息">
+      <data key="d0">测试后有用的信息</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="代码">
+      <data key="d0">代码</data>
+      <data key="d1">Object</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="趣闻">
+      <data key="d0">趣闻</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="程序员">
+      <data key="d0">程序员</data>
+      <data key="d1">Person</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="你好">
+      <data key="d0">你好</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="智能音箱">
+      <data key="d0">智能音箱</data>
+      <data key="d1">Object</data>
+      <data key="d2">{}</data>
+    </node>
+    <node id="喵~">
+      <data key="d0">喵~</data>
+      <data key="d1">Concept</data>
+      <data key="d2">{}</data>
+    </node>
+    <edge source="用户" target="生日">
+      <data key="d3">ASKS_ABOUT</data>
+      <data key="d4">1.5</data>
+      <data key="d5">manual_extract</data>
+    </edge>
+    <edge source="用户" target="加入一条规则">
+      <data key="d3">REQUESTS</data>
+      <data key="d4">1.5</data>
+      <data key="d5">manual_extract</data>
+    </edge>
+    <edge source="用户" target="不要使用～加在句尾">
+      <data key="d3">SPECIFIES</data>
+      <data key="d4">1.5</data>
+      <data key="d5">manual_extract</data>
+    </edge>
+    <edge source="用户" target="原因不明">
+      <data key="d3">MENTIONS</data>
+      <data key="d4">1.0</data>
+      <data key="d5">manual_extract</data>
+    </edge>
+    <edge source="用户" target="美国纽约市的标志性景观">
+      <data key="d3">DESCRIBES</data>
+      <data key="d4">1.0</data>
+      <data key="d5">manual_extract</data>
+    </edge>
+    <edge source="用户" target="世界贸易中心的双子塔">
+      <data key="d3">MENTIONS</data>
+      <data key="d4">1.0</data>
+      <data key="d5">manual_extract</data>
+    </edge>
+    <edge source="用户" target="自由女神像">
+      <data key="d3">MENTIONS</data>
+      <data key="d4">1.0</data>
+      <data key="d5">manual_extract</data>
+    </edge>
+    <edge source="用户" target="纽约市密集的城市天际线">
+      <data key="d3">MENTIONS</data>
+      <data key="d4">1.0</data>
+      <data key="d5">manual_extract</data>
+    </edge>
+    <edge source="用户" target="绝版建筑">
+      <data key="d3">ASKS_ABOUT</data>
+      <data key="d4">2.0</data>
+      <data key="d5">manual_extract</data>
+    </edge>
+    <edge source="用户" target="买菜">
+      <data key="d3">HAS_TASK</data>
+      <data key="d4">1.0</data>
+      <data key="d5">ededba5f3331</data>
+    </edge>
+    <edge source="用户" target="上一千道菜！">
+      <data key="d3">HAS_MESSAGE</data>
+      <data key="d4">1.0</data>
+      <data key="d5">b7bab08c2859</data>
+    </edge>
+    <edge source="用户" target="速">
+      <data key="d3">HAS_MESSAGE</data>
+      <data key="d4">1.0</data>
+      <data key="d5">b7bab08c2859</data>
+    </edge>
+    <edge source="用户" target="用户界面">
+      <data key="d3">USES_INTERFACE</data>
+      <data key="d4">1.0</data>
+      <data key="d5">b7bab08c2859</data>
+    </edge>
+    <edge source="用户" target="不使用～加在句尾">
+      <data key="d3">HAS_RULE</data>
+      <data key="d4">1.0</data>
+      <data key="d5">manual_extract</data>
+    </edge>
+    <edge source="用户" target="美国纽约市">
+      <data key="d3">MENTIONS</data>
+      <data key="d4">1.0</data>
+      <data key="d5">manual_extract</data>
+    </edge>
+    <edge source="用户" target="《独立宣言》的石板">
+      <data key="d3">MENTIONS</data>
+      <data key="d4">1.0</data>
+      <data key="d5">manual_extract</data>
+    </edge>
+    <edge source="用户" target="纯净、深邃的蓝色天空">
+      <data key="d3">MENTIONS</data>
+      <data key="d4">1.0</data>
+      <data key="d5">manual_extract</data>
+    </edge>
+    <edge source="用户" target="项目">
+      <data key="d3">TESTS</data>
+      <data key="d4">1.0</data>
+      <data key="d5">27410dbc128e</data>
+    </edge>
+    <edge source="用户" target="测试核心">
+      <data key="d3">IS_A</data>
+      <data key="d4">1.0</data>
+      <data key="d5">cf42ee3a4fd6</data>
+    </edge>
+    <edge source="用户" target="测试后有用的信息">
+      <data key="d3">HAS_EXPERIENCE</data>
+      <data key="d4">1.0</data>
+      <data key="d5">cf42ee3a4fd6</data>
+    </edge>
+    <edge source="用户" target="趣闻">
+      <data key="d3">ASKS_ABOUT</data>
+      <data key="d4">1.0</data>
+      <data key="d5">664bfd7c8b51</data>
+    </edge>
+    <edge source="世界贸易中心的双子塔" target="美国纽约市">
+      <data key="d3">LOCATED_IN</data>
+      <data key="d4">1.0</data>
+      <data key="d5">manual_extract</data>
+    </edge>
+    <edge source="自由女神像" target="美国纽约市">
+      <data key="d3">LOCATED_IN</data>
+      <data key="d4">1.0</data>
+      <data key="d5">manual_extract</data>
+    </edge>
+    <edge source="自由女神像" target="雕像">
+      <data key="d3">IS_A</data>
+      <data key="d4">1.0</data>
+      <data key="d5">manual_extract</data>
+    </edge>
+    <edge source="自由女神像" target="绿色铜质长袍">
+      <data key="d3">WEARS</data>
+      <data key="d4">1.0</data>
+      <data key="d5">manual_extract</data>
+    </edge>
+    <edge source="自由女神像" target="火炬">
+      <data key="d3">HOLDS</data>
+      <data key="d4">1.0</data>
+      <data key="d5">manual_extract</data>
+    </edge>
+    <edge source="自由女神像" target="《独立宣言》的石板">
+      <data key="d3">HOLDS</data>
+      <data key="d4">1.0</data>
+      <data key="d5">manual_extract</data>
+    </edge>
+    <edge source="ai" target="用户">
+      <data key="d3">REMEMBER</data>
+      <data key="d4">1.5</data>
+      <data key="d5">ededba5f3331</data>
+    </edge>
+    <edge source="纽约市" target="密集的城市天际线">
+      <data key="d3">HAS</data>
+      <data key="d4">1.0</data>
+      <data key="d5">manual_extract</data>
+    </edge>
+    <edge source="纽约市" target="各种不同高度和风格的摩天大楼">
+      <data key="d3">HAS</data>
+      <data key="d4">1.0</data>
+      <data key="d5">manual_extract</data>
+    </edge>
+    <edge source="场景的天空" target="纯净、深邃的蓝色">
+      <data key="d3">IS_COLOR</data>
+      <data key="d4">1.0</data>
+      <data key="d5">manual_extract</data>
+    </edge>
+    <edge source="ai模型" target="万万不可啊！这御房都要炸了！">
+      <data key="d3">HAS_MESSAGE</data>
+      <data key="d4">1.0</data>
+      <data key="d5">b7bab08c2859</data>
+    </edge>
+    <edge source="ai模型" target="奴才这就去（提着衣摆往外跑）">
+      <data key="d3">HAS_MESSAGE</data>
+      <data key="d4">1.0</data>
+      <data key="d5">b7bab08c2859</data>
+    </edge>
+    <edge source="知识图谱" target="用户">
+      <data key="d3">HAS_NODE</data>
+      <data key="d4">1.0</data>
+      <data key="d5">b7bab08c2859</data>
+    </edge>
+    <edge source="知识图谱" target="帝国">
+      <data key="d3">HAS_NODE</data>
+      <data key="d4">1.0</data>
+      <data key="d5">b7bab08c2859</data>
+    </edge>
+    <edge source="知识图谱" target="满汉全席">
+      <data key="d3">HAS_NODE</data>
+      <data key="d4">1.0</data>
+      <data key="d5">b7bab08c2859</data>
+    </edge>
+    <edge source="知识图谱" target="敌国">
+      <data key="d3">HAS_NODE</data>
+      <data key="d4">1.0</data>
+      <data key="d5">b7bab08c2859</data>
+    </edge>
+    <edge source="用户界面" target="ai聊天">
+      <data key="d3">HAS_FUNCTION</data>
+      <data key="d4">1.0</data>
+      <data key="d5">b7bab08c2859</data>
+    </edge>
+    <edge source="用户界面" target="api配置">
+      <data key="d3">HAS_FUNCTION</data>
+      <data key="d4">1.0</data>
+      <data key="d5">b7bab08c2859</data>
+    </edge>
+    <edge source="用户界面" target="知识图谱分析">
+      <data key="d3">HAS_FUNCTION</data>
+      <data key="d4">1.0</data>
+      <data key="d5">b7bab08c2859</data>
+    </edge>
+    <edge source="左侧配置区" target="model_core">
+      <data key="d3">HAS_PANEL</data>
+      <data key="d4">1.0</data>
+      <data key="d5">b7bab08c2859</data>
+    </edge>
+    <edge source="左侧配置区" target="output">
+      <data key="d3">HAS_PANEL</data>
+      <data key="d4">1.0</data>
+      <data key="d5">b7bab08c2859</data>
+    </edge>
+    <edge source="左侧配置区" target="mem_summarizer">
+      <data key="d3">HAS_PANEL</data>
+      <data key="d4">1.0</data>
+      <data key="d5">b7bab08c2859</data>
+    </edge>
+    <edge source="左侧配置区" target="endpoint_url">
+      <data key="d3">HAS_INPUT</data>
+      <data key="d4">1.0</data>
+      <data key="d5">b7bab08c2859</data>
+    </edge>
+    <edge source="左侧配置区" target="access_key">
+      <data key="d3">HAS_INPUT</data>
+      <data key="d4">1.0</data>
+      <data key="d5">b7bab08c2859</data>
+    </edge>
+    <edge source="左侧配置区" target="save">
+      <data key="d3">HAS_BUTTON</data>
+      <data key="d4">1.0</data>
+      <data key="d5">b7bab08c2859</data>
+    </edge>
+    <edge source="中央聊天区" target="对话历史">
+      <data key="d3">SHOWS_HISTORY</data>
+      <data key="d4">1.0</data>
+      <data key="d5">b7bab08c2859</data>
+    </edge>
+    <edge source="右侧知识图谱区" target="memory">
+      <data key="d3">SHOWS_GRAPH</data>
+      <data key="d4">1.0</data>
+      <data key="d5">b7bab08c2859</data>
+    </edge>
+    <edge source="右侧知识图谱区" target="搜索框">
+      <data key="d3">HAS_SEARCH_BOX</data>
+      <data key="d4">1.0</data>
+      <data key="d5">b7bab08c2859</data>
+    </edge>
+    <edge source="测试后有用的信息" target="代码">
+      <data key="d3">BELONGS_TO</data>
+      <data key="d4">1.0</data>
+      <data key="d5">cf42ee3a4fd6</data>
+    </edge>
+    <edge source="程序员" target="你好">
+      <data key="d3">SAYS</data>
+      <data key="d4">1.0</data>
+      <data key="d5">664bfd7c8b51</data>
+    </edge>
+    <edge source="智能音箱" target="喵~">
+      <data key="d3">REPLIES</data>
+      <data key="d4">1.0</data>
+      <data key="d5">664bfd7c8b51</data>
+    </edge>
+  </graph>
+</graphml>
