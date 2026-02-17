@@ -653,3 +653,671 @@ python main.py
     └── graphs/                 # 各会话的 GraphML 图谱文件
         └── {session_id}.graphml
 ```
+
+
+
+English：
+# 🧠 AI Chat Application v2.1
+
+An intelligent chat application featuring a **multi-layer memory system**, **knowledge graph**, **semantic vector retrieval**, **multi-agent group chat**, and **proactive memory consolidation**. The system is built around a topic-driven conversation management architecture, with five specialized LLM models working in concert to deliver human-like long-term memory and contextual understanding.
+
+---
+
+## Table of Contents
+
+- [System Architecture Overview](#system-architecture-overview)
+- [Subsystem Reference](#subsystem-reference)
+  - [Topic Manager](#1-topic-manager)
+  - [Three-Layer Memory System](#2-three-layer-memory-system)
+  - [Mid-Term Memory Heat Pool](#3-mid-term-memory-heat-pool)
+  - [Semantic Vector Retrieval (Embedding & RAG)](#4-semantic-vector-retrieval-embedding--rag)
+  - [Knowledge Graph & GraphRAG](#5-knowledge-graph--graphrag)
+  - [Model Client](#6-model-client)
+  - [Streaming Output](#7-streaming-output)
+  - [WebSocket Real-Time Communication](#8-websocket-real-time-communication)
+  - [REST API Layer](#9-rest-api-layer)
+  - [Database Persistence Layer](#10-database-persistence-layer)
+  - [Style Memory System](#11-style-memory-system)
+  - [Group Chat & Multi-Agent](#12-group-chat--multi-agent)
+  - [Dreaming Service (Proactive Memory Consolidation)](#13-dreaming-service-proactive-memory-consolidation)
+- [The Five Model Roles](#the-five-model-roles)
+- [Data Flow & Processing Pipeline](#data-flow--processing-pipeline)
+- [Configuration Reference](#configuration-reference)
+- [Quick Start](#quick-start)
+- [Project Structure](#project-structure)
+
+---
+
+## System Architecture Overview
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                  Frontend (index.html + app.js)                  │
+│               WebSocket ↕ REST API ↕ Static Assets              │
+└──────────────────────────┬──────────────────────────────────────┘
+                           │
+┌──────────────────────────▼──────────────────────────────────────┐
+│                  FastAPI Application (main.py)                   │
+│  ┌─────────────┐  ┌──────────────┐  ┌──────────────────────┐   │
+│  │  WebSocket   │  │  REST Routes │  │  Static Files/Stickers│   │
+│  └──────┬──────┘  └──────┬───────┘  └──────────────────────┘   │
+│         │                │                                       │
+│  ┌──────▼────────────────▼─────────────────────────────────┐    │
+│  │            Topic Manager (Core State Machine)            │    │
+│  │  IDLE → COLLECTING → PROCESSING → GENERATING → IDLE      │    │
+│  └──┬──────┬──────┬──────┬──────┬──────────────┬───────────┘    │
+│     │      │      │      │      │              │                │
+│  ┌──▼──┐ ┌─▼──┐ ┌─▼────┐ ┌─▼──────┐ ┌────▼────┐ ┌────▼─────┐  │
+│  │Mem  │ │Mdl │ │Graph │ │Embedd-│ │  MTM    │ │Dreaming  │  │
+│  │Svc  │ │Clt │ │Svc   │ │ing Svc│ │  Svc    │ │Service   │  │
+│  └──┬──┘ └─┬──┘ └──────┘ └───────┘ └─────────┘ └──────────┘  │
+│     │      │                                                    │
+│  ┌──▼──────▼──────────────────────────────────────────────┐    │
+│  │              SQLite Database (memory.db)                 │    │
+│  │  memories │ style_memories │ mid_term_memories           │    │
+│  │  sessions │ chat_messages                                │    │
+│  └────────────────────────────────────────────────────────┘    │
+│                                                                  │
+│  ┌───────────────────────────────────────────────────────────┐  │
+│  │    GroupChatService (Multi-Agent Orchestration)            │  │
+│  │  Routing → Single-Agent Reply / Debate Loop → Sync-Back   │  │
+│  └───────────────────────────────────────────────────────────┘  │
+│                                                                  │
+│  ┌───────────────────────────────────────────────────────────┐  │
+│  │     GraphML Files (data/graphs/{session_id}.graphml)       │  │
+│  └───────────────────────────────────────────────────────────┘  │
+└──────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## Subsystem Reference
+
+### 1. Topic Manager
+
+**File**: `services/topic_manager.py`
+
+The Topic Manager is the **core state machine** of the entire system, orchestrating the full lifecycle of input collection, timer management, topic switching, and reply generation.
+
+**State Transitions**:
+
+| State | Description |
+|-------|-------------|
+| `IDLE` | Waiting for the user's first input |
+| `COLLECTING` | Receiving user messages; input timer is counting down |
+| `PROCESSING` | Timer expired; preparing to generate a reply (memory retrieval, context assembly) |
+| `GENERATING` | Calling the main reply model to generate a response |
+
+**Core Mechanisms**:
+
+- **Input Wait Timer**: A countdown starts when the user sends a message (default 30 seconds). The timer pauses while the user is typing and resumes when they stop, creating a natural "wait for the user to finish speaking" experience.
+- **Automatic Topic Segmentation**: The Output Judge Model runs in the background to assess whether new messages belong to the current topic. If deemed unrelated, the system silently closes the current topic (triggering memory storage) and opens a new one — completely transparent to the user.
+- **Rolling Conversation Context**: Maintains a sliding window of conversation history (default: last 20 turns) as multi-turn context for the reply model.
+- **Persona Injection**: Supports per-session character persona prompts, periodically injected into the system prompt at a configurable interval (every N topics).
+- **Topic-End Processing**: Closing a topic automatically triggers memory summarization, MTM irrigation, MTM decay and promotion checks, and knowledge graph triplet extraction as background tasks.
+
+---
+
+### 2. Three-Layer Memory System
+
+**File**: `services/memory_service.py`
+
+The memory system uses a **Short-Term Memory (STM) / Long-Term Memory (LTM) / Mid-Term Memory (MTM)** three-layer architecture, simulating the human processes of memory formation and forgetting.
+
+#### Short-Term Memory (STM)
+- Stores general information extracted after each topic ends
+- Has a maximum capacity (default: 50 entries); oldest entries are evicted when the limit is reached
+- The 5 most recent STM entries are always injected into the system prompt (lightweight context); additional entries are only included when the memory retrieval gate fires
+- Memory entries with importance below 70 are stored in STM
+
+#### Long-Term Memory (LTM)
+- Stores high-importance (≥70) core information: user identity, preferences, significant events, etc.
+- No capacity limit; persists indefinitely
+- Always injected as part of the persona prompt for the reply model
+- Entries promoted from MTM also enter LTM
+
+#### Memory Lifecycle
+```
+Topic ends → Memory Summarizer extracts key points and assigns importance scores
+  ├─ importance ≥ 70 → stored directly in LTM
+  └─ importance < 70 → stored in STM → evicted when STM is full
+```
+
+---
+
+### 3. Mid-Term Memory Heat Pool
+
+**File**: `services/memory_service.py` → `MidTermMemoryService`
+
+MTM is a dynamic topic pool based on a **heat score**, simulating the "the more you talk about it, the better you remember it — stop talking about it and you forget" quality of memory.
+
+**Operations**:
+
+| Operation | Description |
+|-----------|-------------|
+| **Ingest** | When a topic ends, a summary and keywords (TopicDigest) are generated and matched against existing MTM entries. A match triggers a merge (heat +20); no match creates a new entry (initial heat: 50) |
+| **Decay** | At the end of every topic, all active MTM entries lose a fixed amount of heat (default: -5) |
+| **Promote** | When an entry's heat exceeds 80 and its access count reaches ≥5, it is automatically promoted to LTM and archived |
+| **Evict** | When the active entry count exceeds the maximum (default: 50), the lowest-heat entries are evicted |
+
+**Vector-Based Merging**: MTM merge detection uses **cosine similarity** (threshold: 0.75) via embedding vectors for more accurate identification of semantically duplicate topics. Falls back to Jaccard keyword overlap (`mtm_merge_threshold`) if the embedding service is unavailable.
+
+---
+
+### 4. Semantic Vector Retrieval (Embedding & RAG)
+
+**File**: `services/embedding_service.py`
+
+The semantic retrieval subsystem adds vector similarity search to the memory system.
+
+**Core Components**:
+
+- **Embedding Model**: Uses the `sentence-transformers` library to load a local model (default: `all-MiniLM-L6-v2`, ~80MB). All encoding operations are executed in a thread pool executor to avoid blocking the FastAPI event loop.
+- **Vector Storage**: Embedding vectors are stored as float32 BLOBs in the `memories` and `mid_term_memories` SQLite tables — no external vector database required.
+- **Retrieval Flow**: When the memory retrieval gate fires, the user's input is encoded as a vector and compared against all non-blocked STM/LTM entries via batch cosine similarity, returning the Top-K most relevant entries (default: K=3, similarity threshold: 0.35).
+- **Startup Backfill**: On startup, the system automatically generates embeddings for any existing memory entries that lack them.
+
+Semantic retrieval **supplements** rather than replaces the "most recent 5 STM entries" mechanism — it excels at recalling older, semantically relevant memories.
+
+---
+
+### 5. Knowledge Graph & GraphRAG
+
+**File**: `services/graph_service.py`
+
+A session-scoped knowledge graph based on **NetworkX**, persisted as GraphML files, with support for **GraphRAG** (fused graph + vector retrieval).
+
+#### Graph Data Structure
+
+- **Nodes**: Entities (people, places, objects, etc.) with `label` and `node_type` (Person/Animal/Food/Place/etc.) attributes
+- **Edges**: Relation triplets with `relation` (e.g. HAS_PET, LIKES, WORKS_AT), `weight`, and `source_topic_id` attributes
+- **Node ID Normalization**: All node IDs are lowercased to prevent duplicates; the original casing is preserved in the `label` attribute
+
+#### Knowledge Graph Workflow
+
+1. When a topic ends, the Memory Summarizer Model extracts entity-relation triplets from the conversation
+2. GraphService merges the triplets into the current session's graph (existing edges have their weight incremented)
+3. During reply generation, keywords are extracted from the user's message and matched against graph nodes
+4. Matched nodes are expanded into a multi-hop neighborhood (default: 1 hop, configurable), assembled into a natural-language context snippet, and injected into the system prompt
+
+#### GraphRAG Fused Retrieval
+
+v2.1 introduces **GraphRAG**, fusing vector retrieval and graph traversal into a unified retrieval pipeline:
+
+1. User query → vector retrieval of Top-K similar memory entries
+2. Use matched entity nodes as **anchor points** and run multi-hop neighborhood expansion in NetworkX
+3. The resulting subgraph is converted to a natural-language description and injected into context
+4. The maximum number of returned association triplets is configurable (`graphrag_max_associations`, default: 8)
+
+GraphRAG can be disabled entirely via the `graphrag_enabled` flag, falling back to keyword-only graph search.
+
+**Example**: The user once said "I have a Ragdoll cat named Luna." The graph stores `(user) --[HAS_PET]--> (Luna) --[IS_A]--> (Ragdoll cat)`. Later, when the user mentions "cat," the system uses the graph to recall Luna's information.
+
+---
+
+### 6. Model Client
+
+**File**: `services/model_client.py`
+
+A unified LLM API client supporting any **OpenAI-compatible** API endpoint. Each of the five models can be independently configured with its own endpoint, API key, and model name.
+
+**Five Models and Their Roles**:
+
+| Model | Config Key | Role | Temperature |
+|-------|-----------|------|-------------|
+| **Reply Model** | `reply_model` | Main chat reply generation; receives the full system prompt (persona + memory + context) and outputs structured JSON | 0.7 |
+| **Topic Judge Model** | `output_judge_model` | Determines whether new messages belong to the current topic (returns `related` + `confidence`); drives automatic topic segmentation | 0.1 |
+| **Memory Summarizer** | `memory_summarizer_model` | Extracts memory key points and assigns importance scores after a topic ends; generates TopicDigest (summary + keywords); extracts knowledge graph triplets; runs Dreaming consolidation analysis | 0.2–0.3 |
+| **Retrieval Gate Model** | `retrieval_gate_model` | Decides whether the current user input warrants deep memory retrieval (STM/LTM/vector search), avoiding full retrieval on every message | 0.0 |
+| **Vision Model** | `vision_model` | Accepts base64-encoded images and returns a text description; the description is injected as a hidden message into the conversation context | 0.3 |
+
+All API calls include a 120-second timeout and error fallback. Unconfigured models return an empty string and the system degrades gracefully.
+
+---
+
+### 7. Streaming Output
+
+**Config key**: `streaming_enabled` (default: `true`)
+
+When enabled, reply model output is pushed to the frontend incrementally via WebSocket as `delta` packets, significantly reducing Time to First Token (TTFT). The complete structured data (for database storage and quote rendering) is sent in a final `final_json` packet after streaming ends.
+
+Streaming can be disabled at any time via the `streaming_enabled` hyperparameter, reverting to the traditional mode where the full reply is sent in a single push.
+
+---
+
+### 8. WebSocket Real-Time Communication
+
+**File**: `api/websocket.py`
+
+The bidirectional real-time communication layer handles the following interactions:
+
+**Client → Server**:
+
+| Action | Description |
+|--------|-------------|
+| `send_message` | Send a text message (supports quoting an AI reply segment, attaching an image description) |
+| `end_topic` | Manually end the current topic |
+| `typing_start` / `typing_stop` | Typing state notifications (pause/resume the input timer; update Dreaming Service activity timestamp) |
+| `typing` | In-progress typing event (updates Dreaming Service's last-activity timestamp) |
+| `init_persona` | Trigger persona initialization |
+| `interrupt_debate` | Forcefully interrupt the current group chat debate loop |
+
+**Server → Client** (broadcast):
+
+| Event | Description |
+|-------|-------------|
+| `user_message` | Echo of the user's message |
+| `ai_reply` | Full AI reply (non-streaming mode) |
+| `ai_stream_delta` | Streaming reply incremental chunk |
+| `ai_stream_final` | Streaming ended; contains complete structured data |
+| `group_ai_segment` | A single agent's reply segment in group chat |
+| `debate_interrupted` | Debate was interrupted by the user |
+| `debate_complete` | Debate ended normally |
+| `dreaming_start` | Proactive memory consolidation has begun |
+| `dreaming_complete` | Consolidation finished; includes statistics |
+| `dreaming_contradiction` | A memory contradiction was detected (includes `id_a`, `id_b`, and description) |
+| `status` | System status update (e.g. "Thinking…") |
+| `new_topic` | A new topic has started |
+| `debug_model` | Raw model output (for debugging) |
+| `initialized` | Service-ready notification |
+
+---
+
+### 9. REST API Layer
+
+**File**: `api/routes.py`
+
+Provides HTTP endpoints for configuration management, memory management, and session management, all prefixed with `/api`.
+
+#### Session Management `/api/sessions`
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/sessions` | GET | List all sessions |
+| `/api/sessions` | POST | Create a new session (regular or group) |
+| `/api/sessions/switch` | POST | Switch the active session |
+| `/api/sessions/rename` | POST | Rename a session |
+| `/api/sessions/delete` | POST | Delete a session |
+| `/api/sessions/non_group` | GET | List all non-group sessions (for agent selection when creating a group chat) |
+| `/api/sessions/{id}/history` | GET | Get chat history for a session (for UI replay) |
+| `/api/sessions/{id}/persona` | GET / POST | Read / update the session's persona prompt |
+| `/api/sessions/{id}/group_config` | GET / POST | Read / update group chat configuration |
+| `/api/sessions/create_group` | POST | Create a group chat from existing 1-on-1 sessions |
+
+#### Memory Management `/api/memory`
+- View / edit / delete / block / promote / demote STM and LTM entries
+- Manage style memories (add, delete, adjust weight)
+- View MTM pool status; manually promote or update entries
+
+#### Configuration `/api/config`
+- Read / update hyperparameters (`hyper`) and model configurations (`models`)
+- Reset all hyperparameters to defaults
+- Test connectivity for each model endpoint
+
+#### Knowledge Graph `/api/graph`
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/graph/data` | GET | Get the full graph for the current session (vis-network format) |
+| `/api/graph/query` | GET | Get a subgraph centered on a specific node |
+| `/api/graph/search` | GET | Search nodes by keyword |
+| `/api/graph/stats` | GET | Basic graph statistics (node count, edge count) |
+| `/api/graph/force_update` | POST | Manually trigger knowledge graph extraction (debug) |
+| `/api/graph/clear` | POST | Clear all graph data for the current session |
+
+#### Dreaming `/api/dreaming`
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/dreaming/status` | GET | Query Dreaming daemon current status |
+| `/api/dreaming/trigger` | POST | Manually trigger one consolidation cycle (debug) |
+
+#### Other Endpoints
+- `/api/upload/image` — Image upload (triggers the vision model for description)
+- `/api/debug/prompt` — Preview the current full system prompt
+- `/api/debug/raw` — View the most recent raw model outputs
+- `/api/topic/end` — Manually end the current topic via HTTP
+
+---
+
+### 10. Database Persistence Layer
+
+**File**: `models/database.py`
+
+An async SQLite persistence layer built on **aiosqlite**, containing the following tables:
+
+| Table | Purpose |
+|-------|---------|
+| `sessions` | Session metadata (title, persona prompt, `is_group`, `group_config`, timestamps) |
+| `chat_messages` | Full chat history for UI replay; session-isolated; includes `agent_id` to identify the speaker in group chats |
+| `memories` | STM / LTM memory entries; includes an embedding BLOB column |
+| `style_memories` | Style memory (AI output example text + weight) |
+| `mid_term_memories` | MTM heat pool entries; includes an embedding BLOB column |
+
+Supports automatic migration from legacy schema (no `session_id`) to the multi-session schema, plus startup backfilling of missing embeddings.
+
+---
+
+### 11. Style Memory System
+
+Style memory is a special memory type that stores **ideal AI output examples**. These examples are injected at the very top of the system prompt with the highest priority, guiding the reply model to imitate a specific writing style, tone, and vocabulary.
+
+Each style memory entry contains an example text and a weight. Style memories are isolated per session.
+
+---
+
+### 12. Group Chat & Multi-Agent
+
+**File**: `services/group_manager.py`
+
+The group chat system lets you bring two existing 1-on-1 sessions together as agents in a shared chatroom. Each agent inherits the persona and memories of its source session.
+
+#### Agent Routing
+
+Every user message goes through a routing step to determine which agent (A / B / BOTH) should respond:
+- The message explicitly names an agent → that agent replies
+- The topic suits one agent's personality or expertise → that agent replies
+- The topic is debatable or both agents have distinct perspectives → enter **Debate Mode** (BOTH)
+
+#### Debate Loop
+
+In BOTH mode, the two agents take turns speaking for up to `group_debate_max_rounds` rounds, with a configurable delay between turns. The user can interrupt at any time via the `interrupt_debate` WebSocket action or by sending a new message.
+
+#### Memory Sync-Back
+
+After a group chat topic ends, the system writes the LTM, MTM, and knowledge graph triplets generated during the group conversation back to each agent's source session, prefixed with `[Group Chat]`. This ensures group chat information is not siloed in the group session but is propagated to each agent's independent memory store.
+
+**`group_config` JSON Fields**:
+
+| Field | Description |
+|-------|-------------|
+| `agents[].id` | Agent ID (`"A"` or `"B"`) |
+| `agents[].name` | Display name (taken from the source session title) |
+| `agents[].persona` | Persona prompt (taken from the source session) |
+| `agents[].source_session_id` | Source 1-on-1 session ID |
+| `agents[].emoji` | Avatar emoji |
+| `agents[].color` | Message bubble color |
+| `debate_max_rounds` | Maximum number of debate rounds |
+| `debate_delay` | Delay in seconds between turns |
+
+---
+
+### 13. Dreaming Service (Proactive Memory Consolidation)
+
+**File**: `services/dreaming_service.py`
+
+The Dreaming Service is a background daemon that automatically triggers after the user has been **idle for a configurable duration**, proactively consolidating and optimizing existing memories — modeled after the memory consolidation that occurs during human sleep.
+
+**Trigger Condition**: Fires when the user has had no interaction for more than `dreaming_idle_threshold` seconds (default: 60). If the user becomes active again (typing, sending a message) while consolidation is in progress, it is immediately interrupted.
+
+**Consolidation Workflow**:
+
+```
+1. Collect all MTM + LTM + STM entries for the current session
+2. Call memory_summarizer_model to analyze three types of operations:
+   ├─ Merges       : duplicate entries → merged into one; embedding updated
+   ├─ Contradictions: pairs of conflicting entries → broadcast via WebSocket
+   └─ Inferences   : new knowledge inferred from existing memories → stored in STM or LTM
+3. Broadcast dreaming_complete event via WebSocket with statistics
+```
+
+**API Endpoints**:
+
+- `GET /api/dreaming/status` — Query current idle time, countdown to trigger, whether consolidation is running, and last-cycle statistics
+- `POST /api/dreaming/trigger` — Manually trigger one consolidation cycle (for debugging)
+
+**Toggle**: The service can be enabled or disabled at any time via the `dreaming_enabled` hyperparameter.
+
+---
+
+## The Five Model Roles
+
+```
+User Input
+  │
+  ├─→ [Retrieval Gate Model] Does this require memory retrieval?
+  │     │ need_memory: true / false
+  │     │
+  │     ├─ true  → retrieve STM + LTM + semantic vector search + GraphRAG
+  │     └─ false → use only recent STM top-5 + conversation history
+  │
+  ├─→ [Topic Judge Model] Does this belong to the current topic? (runs in background)
+  │     │ related: true / false, confidence: 0–1
+  │     └─ false → silently segment topic → trigger topic-end pipeline
+  │
+  ├─→ [Vision Model] If the user sent an image → generate image description
+  │
+  └─→ [Reply Model] Synthesize all context and generate the final reply
+        │ Input:  persona + style memory + LTM + MTM + semantic memory + GraphRAG
+        │         + recent STM + deep STM + conversation history + sticker list
+        │ Output: structured JSON (segments + quotes) or streaming text
+        │
+        └─→ Push to user (streaming or single push)
+
+When a topic ends:
+  └─→ [Memory Summarizer]
+        ├─ Extract key points + importance scores → STM / LTM
+        ├─ Generate topic summary + keywords → MTM irrigation
+        └─ Extract entity-relation triplets → GraphService
+
+During idle periods (Dreaming):
+  └─→ [Memory Summarizer]
+        ├─ Merge duplicate memory entries
+        ├─ Flag contradictory memory pairs
+        └─ Generate new inference-based memories
+```
+
+---
+
+## Data Flow & Processing Pipeline
+
+### A Complete Reply Cycle
+
+1. **Input Collection**: The user sends a message via WebSocket; TopicManager enters `COLLECTING` state and starts the input timer
+2. **Timer Expires**: Transitions to `PROCESSING` state
+3. **Retrieval Gate**: Calls the Retrieval Gate Model to decide whether deep memory retrieval is needed
+4. **Context Assembly**:
+   - Build persona prompt (LTM entries)
+   - Inject style memory examples
+   - If memory is needed: inject MTM summaries, semantic retrieval results, GraphRAG associations
+   - Inject recent STM entries
+   - Append rolling conversation history
+   - Append available sticker list
+5. **Reply Generation**: Call the Reply Model; stream incremental tokens or push the full reply at once
+6. **Persistence**: Parse the structured JSON and save to the `chat_messages` table
+
+### Topic-End Processing Pipeline
+
+1. **Memory Summarization**: Call Memory Summarizer to extract key points and score their importance
+2. **Memory Storage**: High importance (≥70) → LTM; the rest → STM
+3. **MTM Irrigation**: Generate a TopicDigest (summary + keywords); semantically match against existing MTM entries, merging or creating as appropriate
+4. **MTM Decay**: All active MTM entries lose a fixed amount of heat
+5. **MTM Promotion Check**: High-heat, high-access entries are automatically promoted to LTM
+6. **Knowledge Graph Update**: Extract entity-relation triplets and merge them into the session graph
+7. **Group Chat Memory Sync-Back** *(group sessions only)*: Sync LTM/MTM/graph data back to each agent's source session
+
+---
+
+## Configuration Reference
+
+**File**: `app_config.py`
+
+All settings are persisted in `data/config.json` and can be modified at runtime via the REST API without restarting the service.
+
+### Hyperparameters
+
+#### General
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `input_wait_time` | `30` | Seconds to wait for the user to finish typing |
+| `max_stm_size` | `50` | Maximum number of STM entries |
+| `topic_relevancy_threshold` | `0.5` | Topic relevance judgment threshold (0–1) |
+| `ltm_importance_threshold` | `70` | Minimum importance score to promote an entry to LTM |
+| `topic_context_window` | `4` | Number of recent messages used for topic relevance judgment |
+| `conversation_context_max` | `20` | Maximum conversation turns injected into the reply model |
+| `conversation_sticker_freq` | `0.15` | Suggested sticker usage frequency hint to the model |
+
+#### Mid-Term Memory (MTM)
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `mtm_max_entries` | `50` | Maximum active MTM entries |
+| `mtm_initial_heat` | `50` | Initial heat score for a newly created MTM entry |
+| `mtm_heat_on_hit` | `20` | Heat added when an existing MTM entry is matched |
+| `mtm_decay_amount` | `5` | Heat subtracted from all active entries per topic end |
+| `mtm_promote_heat` | `80` | Heat threshold to trigger promotion to LTM |
+| `mtm_promote_access` | `5` | Minimum access count required (alongside heat) to trigger promotion |
+| `mtm_summary_max_length` | `200` | Maximum characters for a single MTM summary |
+| `mtm_merge_threshold` | `0.25` | Jaccard keyword overlap threshold for MTM merging (fallback) |
+
+#### Vector Retrieval
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `embedding_model_name` | `all-MiniLM-L6-v2` | Sentence Transformers model name |
+| `mtm_vector_merge_threshold` | `0.75` | Cosine similarity threshold for MTM vector-based merging |
+| `semantic_retrieval_top_k` | `3` | Maximum results returned by semantic retrieval |
+| `semantic_retrieval_threshold` | `0.35` | Minimum cosine similarity to include in results |
+| `semantic_retrieval_enabled` | `true` | Master switch for vector retrieval |
+
+#### Knowledge Graph / GraphRAG
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `graphrag_enabled` | `true` | Master switch for GraphRAG fused retrieval |
+| `graphrag_entity_min_len` | `2` | Minimum character length for a graph node label to match |
+| `graphrag_max_hops` | `1` | Neighborhood expansion depth (number of hops) |
+| `graphrag_max_associations` | `8` | Maximum association triplets injected into context |
+
+#### Group Chat
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `group_debate_max_rounds` | `6` | Maximum number of debate rounds |
+| `group_debate_delay` | `1.5` | Delay in seconds between debate turns |
+| `group_default_agent_a_name` | `Agent A` | Default name for Agent A |
+| `group_default_agent_b_name` | `Agent B` | Default name for Agent B |
+
+#### Streaming Output
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `streaming_enabled` | `true` | Master switch for streaming output |
+
+#### Dreaming Service
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `dreaming_enabled` | `true` | Master switch for the Dreaming daemon |
+| `dreaming_idle_threshold` | `60` | Idle seconds required to trigger consolidation |
+
+#### Persona Injection
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `topic_persona_inject_freq` | `15` | Inject the persona prompt every N topics |
+
+---
+
+## Quick Start
+
+### Requirements
+
+- Python 3.10+
+- ~300 MB disk space (including the embedding model cache)
+
+### Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+Or install manually:
+
+```bash
+pip install fastapi uvicorn[standard] aiosqlite httpx pydantic \
+            numpy sentence-transformers torch networkx
+```
+
+> **Note**: The `all-MiniLM-L6-v2` model (~80 MB) is downloaded automatically on first run. For offline environments, pre-download it with:
+> ```python
+> from sentence_transformers import SentenceTransformer
+> SentenceTransformer("all-MiniLM-L6-v2")
+> ```
+
+### Start the Server
+
+```bash
+python main.py
+```
+
+The server listens on `http://localhost:8001` by default. Open it in your browser.
+
+### Configure Models
+
+In the web interface's **Settings Panel**, fill in the following for each of the five models:
+- **API Endpoint** (OpenAI-compatible format, e.g. `https://api.openai.com/v1`)
+- **API Key**
+- **Model Name** (e.g. `gpt-4o`, `gpt-4o-mini`)
+
+> **Minimum setup**: Only the **Reply Model** is required to start chatting. Unconfigured models are silently disabled with automatic feature degradation.
+
+### Create a Group Chat
+
+1. Create at least two regular (1-on-1) sessions, chat with them to build their individual memories and personas
+2. Click **New Group Chat**, then select two existing sessions as Agent A and Agent B from the dropdown
+3. The system automatically inherits each source session's persona and memory; group chat mode begins
+
+### View the Knowledge Graph
+
+Open the **Knowledge Graph** tab in the right panel to see a live visualization of the current session's graph (rendered with vis-network). You can search nodes by name and click a node to expand its neighborhood subgraph.
+
+### Monitor Dreaming Status
+
+Call `GET /api/dreaming/status` (or use the browser's DevTools) to see in real time:
+- Current idle time and countdown to the next trigger
+- Whether consolidation is currently running
+- Statistics from the most recent cycle (merges, contradictions, inferences)
+
+---
+
+## Project Structure
+
+```
+.
+├── main.py                     # Application entry point; FastAPI instance and startup logic
+├── app_config.py               # Global configuration (hyperparameters + model configs)
+├── requirements.txt            # Python dependencies
+│
+├── models/
+│   ├── schemas.py              # Pydantic data model definitions
+│   └── database.py             # Async SQLite persistence layer
+│
+├── services/
+│   ├── model_client.py         # Unified LLM API client (5 models)
+│   ├── memory_service.py       # Three-layer memory system + MTM heat pool
+│   ├── embedding_service.py    # Local embedding model + vector computation
+│   ├── graph_service.py        # NetworkX knowledge graph + GraphRAG service
+│   ├── topic_manager.py        # Core state machine (topic management + reply orchestration)
+│   ├── group_manager.py        # Multi-agent group chat orchestration service
+│   └── dreaming_service.py     # Proactive memory consolidation daemon
+│
+├── api/
+│   ├── routes.py               # REST API routes
+│   └── websocket.py            # WebSocket real-time communication
+│
+├── static/
+│   ├── index.html              # Frontend page
+│   ├── app.js                  # Frontend logic
+│   ├── style.css               # Stylesheet
+│   └── uploads/                # User-uploaded images
+│
+├── stickers/                   # Sticker assets directory (png / gif / webp / etc.)
+│
+└── data/                       # Runtime data (auto-created)
+    ├── config.json             # Runtime configuration file
+    ├── memory.db               # SQLite database
+    └── graphs/                 # Per-session GraphML files
+        └── {session_id}.graphml
+```
